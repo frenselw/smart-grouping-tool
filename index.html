@@ -1055,6 +1055,7 @@
                 select.replaceChildren();
                 if (values.length === 0 && emptyLabel) {
                     const option = document.createElement('option');
+                    option.value = '';
                     option.textContent = emptyLabel;
                     select.appendChild(option);
                     return;

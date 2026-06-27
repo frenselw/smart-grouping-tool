@@ -105,6 +105,11 @@ context.populateSelect(select, rawHeaders);
 assert.deepStrictEqual(select.children.map(option => option.value), rawHeaders);
 assert.deepStrictEqual(select.children.map(option => option.textContent), rawHeaders);
 
+const emptySelect = fakeSelect();
+context.populateSelect(emptySelect, [], 'No applicable fields');
+assert.strictEqual(emptySelect.children[0].value, '');
+assert.strictEqual(emptySelect.children[0].textContent, 'No applicable fields');
+
 assert(!html.includes('value="${escapeHTML(h)}"'));
 assert(!html.includes('value="${escapeHTML(val)}"'));
 assert(html.includes('checkbox.value = val;'));

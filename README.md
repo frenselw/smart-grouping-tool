@@ -48,6 +48,24 @@ While the capabilities are similar to `GroupEng`, this application is a complete
 5.  **Generate:** Click the "Generate Groups" button.
 6.  **Review & Download:** Analyze the results summary and the generated groups. If you're satisfied, click "Download Grouping Results" to get an Excel file.
 
+## 📊 Sample Datasets
+
+Example Excel datasets are provided in [`examples`](examples). Each file can be uploaded directly into the tool. The first row contains column headers, with student records starting on the second row.
+
+Chinese samples:
+
+*   [36 students](examples/zh_36_students.xlsx)
+*   [96 students](examples/zh_96_students.xlsx)
+*   [168 students](examples/zh_168_students.xlsx)
+*   [237 students](examples/zh_237_students.xlsx)
+
+English samples:
+
+*   [36 students](examples/en_36_students.xlsx)
+*   [96 students](examples/en_96_students.xlsx)
+*   [168 students](examples/en_168_students.xlsx)
+*   [237 students](examples/en_237_students.xlsx)
+
 ## ⚙️ The Rules Engine Explained
 
 The power of this tool lies in its flexible rules, which can be combined to describe the grouping you want.

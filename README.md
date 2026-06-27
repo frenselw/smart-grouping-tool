@@ -19,6 +19,8 @@ While the capabilities are similar to `GroupEng`, this application is a complete
 
 *   **Client-Side Processing:** Your spreadsheet is processed in your browser and is not uploaded by the app. The current single-file build loads open-source libraries from public CDNs, so use a locally vendored copy if you need fully offline operation.
 *   **Excel Support:** Simply drag and drop your participant list (`.xlsx`) to get started.
+*   **Built-in Excel Guide:** Open the guide in the app to see the required spreadsheet format and download a ready-to-edit sample workbook.
+*   **English / Traditional Chinese Interface:** Switch languages in one click. The tool remembers your choice for future visits.
 *   **Flexible Grouping Modes:**
     *   Group by a fixed **size** (e.g., 4 members per group), keeping groups close to that target when the total is uneven.
     *   Group by a total **number** of groups.
@@ -39,18 +41,22 @@ While the capabilities are similar to `GroupEng`, this application is a complete
 
 1.  **Download:** Download the `index.html` file from this repository.
 2.  **Open:** Open the `index.html` file in any modern web browser (like Chrome, Firefox, or Edge).
-3.  **Upload Data:** Drag and drop your Excel file (`.xlsx`) onto the upload zone, or click to select it. Your file must have a header row with column titles.
-4.  **Configure:**
+3.  **Choose Language:** Use the language button in the top-right corner to switch between English and Traditional Chinese.
+4.  **Prepare Data:** Open the Excel guide from the upload screen or the question-mark button. You can also download the sample workbook and replace it with your own student data.
+5.  **Upload Data:** Drag and drop your Excel file (`.xlsx`) onto the upload zone, or click to select it. Your file must have a header row with column titles.
+6.  **Configure:**
     *   Choose your desired **Grouping Mode**.
     *   Select the column that uniquely identifies each person (e.g., "Name" or "ID").
     *   Add and configure rules based on the columns in your data.
     *   Adjust the **Optimization Level**—"Standard" is great for most cases.
-5.  **Generate:** Click the "Generate Groups" button.
-6.  **Review & Download:** Analyze the results summary and the generated groups. If you're satisfied, click "Download Grouping Results" to get an Excel file.
+7.  **Generate:** Click the "Generate Groups" button.
+8.  **Review & Download:** Analyze the results summary and the generated groups. If you're satisfied, click "Download Grouping Results" to get an Excel file.
 
 ## 📊 Sample Datasets
 
 Example Excel datasets are provided in [`examples`](examples). Each file can be uploaded directly into the tool. The first row contains column headers, with student records starting on the second row.
+
+The app also includes a smaller built-in sample workbook from the Excel guide. It is generated in the currently selected language.
 
 Chinese samples:
 

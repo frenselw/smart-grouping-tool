@@ -232,11 +232,15 @@
 <body class="bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-200 p-4 sm:p-8">
 
     <div class="container mx-auto max-w-5xl bg-white dark:bg-slate-800 p-6 sm:p-8 rounded-2xl shadow-lg">
-        <header class="text-center mb-8 relative">
-            <h1 class="text-3xl sm:text-4xl font-bold text-indigo-600 dark:text-indigo-400">Smart Grouping Tool</h1>
-            <p class="text-slate-500 dark:text-slate-400 mt-2">A tool for intelligently grouping students based on rules.</p>
-            <div class="absolute top-0 right-0">
-                <button id="theme-toggle" class="w-10 h-10 rounded-full flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700">
+        <header class="text-center mb-8 relative pt-14">
+            <h1 id="app-title" class="text-3xl sm:text-4xl font-bold text-indigo-600 dark:text-indigo-400">Smart Grouping Tool</h1>
+            <p id="app-subtitle" class="text-slate-500 dark:text-slate-400 mt-2">A tool for intelligently grouping students based on rules.</p>
+            <div class="absolute top-0 right-0 flex gap-2">
+                <button id="excel-guide-btn" class="w-10 h-10 rounded-full flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700" title="Excel file guide">
+                    <i class="fas fa-question-circle"></i>
+                </button>
+                <button id="language-toggle" class="w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700" title="Switch language">繁</button>
+                <button id="theme-toggle" class="w-10 h-10 rounded-full flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700" title="Toggle theme">
                     <i class="fas fa-sun block dark:hidden"></i>
                     <i class="fas fa-moon hidden dark:block"></i>
                 </button>
@@ -245,32 +249,35 @@
         <main id="upload-stage">
             <div id="drop-zone" class="border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl p-8 text-center cursor-pointer hover:border-indigo-500 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 dark:hover:border-indigo-500 transition-all">
                 <i class="fas fa-file-excel text-5xl text-slate-400 mb-4"></i>
-                <p class="text-slate-700 dark:text-slate-300 font-medium">Drag & drop your student list (Excel) here</p>
-                <p class="text-slate-500 dark:text-slate-400 text-sm mt-1">or</p>
+                <p id="upload-prompt" class="text-slate-700 dark:text-slate-300 font-medium">Drag & drop your student list (Excel) here</p>
+                <p id="upload-or" class="text-slate-500 dark:text-slate-400 text-sm mt-1">or</p>
                 <button id="upload-btn" class="mt-4 bg-indigo-600 text-white px-5 py-2 rounded-lg font-medium hover:bg-indigo-700 transition-colors">Click to select a file</button>
+                <button id="upload-guide-btn" type="button" class="mt-3 block mx-auto text-sm text-indigo-600 hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300 font-medium">
+                    <i class="fas fa-circle-question mr-1"></i><span id="upload-guide-label">Excel guide and sample file</span>
+                </button>
                 <input type="file" id="file-input" class="hidden" accept=".xlsx">
             </div>
         </main>
         <main id="editor-stage" class="hidden">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div class="md:col-span-1 bg-slate-50 dark:bg-slate-900/50 p-4 rounded-lg border border-slate-200 dark:border-slate-700">
-                    <h3 class="font-bold text-lg mb-4 text-slate-800 dark:text-slate-200 border-b border-slate-200 dark:border-slate-700 pb-2">1. Basic Settings</h3>
+                    <h3 id="basic-settings-title" class="font-bold text-lg mb-4 text-slate-800 dark:text-slate-200 border-b border-slate-200 dark:border-slate-700 pb-2">1. Basic Settings</h3>
                     <div class="space-y-4">
                         <div>
-                            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">Grouping Mode</label>
+                            <label id="grouping-mode-label" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Grouping Mode</label>
                             <div class="mt-2 space-y-2">
-                                <label class="flex items-center"><input type="radio" name="grouping-mode" value="size" checked class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500 bg-transparent"><span class="ml-2 text-sm text-slate-600 dark:text-slate-400">Group by size</span></label>
-                                <label class="flex items-center"><input type="radio" name="grouping-mode" value="number" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500 bg-transparent"><span class="ml-2 text-sm text-slate-600 dark:text-slate-400">Group by number of groups</span></label>
-                                <label class="flex items-center"><input type="radio" name="grouping-mode" value="custom" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500 bg-transparent"><span class="ml-2 text-sm text-slate-600 dark:text-slate-400">Custom group sizes</span></label>
+                                <label class="flex items-center"><input type="radio" name="grouping-mode" value="size" checked class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500 bg-transparent"><span id="group-by-size-label" class="ml-2 text-sm text-slate-600 dark:text-slate-400">Group by size</span></label>
+                                <label class="flex items-center"><input type="radio" name="grouping-mode" value="number" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500 bg-transparent"><span id="group-by-number-label" class="ml-2 text-sm text-slate-600 dark:text-slate-400">Group by number of groups</span></label>
+                                <label class="flex items-center"><input type="radio" name="grouping-mode" value="custom" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500 bg-transparent"><span id="group-by-custom-label" class="ml-2 text-sm text-slate-600 dark:text-slate-400">Custom group sizes</span></label>
                             </div>
                         </div>
                         <div id="mode-panel-size">
                             <div>
-                                <label for="group-size" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Students per group</label>
+                                <label id="group-size-label" for="group-size" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Students per group</label>
                                 <input type="number" id="group-size" value="4" class="mt-1 block w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-slate-700">
                             </div>
                             <div class="mt-4">
-                                <label for="uneven-strategy" class="block text-sm font-medium text-slate-700 dark:text-slate-300">For uneven groups</label>
+                                <label id="uneven-strategy-label" for="uneven-strategy" class="block text-sm font-medium text-slate-700 dark:text-slate-300">For uneven groups</label>
                                 <select id="uneven-strategy" class="mt-1 block w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-slate-700">
                                     <option value="high" selected>Prefer larger groups near target size</option>
                                     <option value="low">Prefer smaller groups near target size</option>
@@ -279,29 +286,29 @@
                         </div>
                         <div id="mode-panel-number" class="hidden">
                             <div>
-                                <label for="number-of-groups" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Total number of groups</label>
+                                <label id="number-of-groups-label" for="number-of-groups" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Total number of groups</label>
                                 <input type="number" id="number-of-groups" value="8" class="mt-1 block w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-slate-700">
                             </div>
                         </div>
                         <div id="mode-panel-custom" class="hidden">
                             <div>
-                                <label for="custom-group-sizes" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Group sizes (comma-separated)</label>
+                                <label id="custom-group-sizes-label" for="custom-group-sizes" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Group sizes (comma-separated)</label>
                                 <input type="text" id="custom-group-sizes" placeholder="e.g., 5, 5, 4, 4" class="mt-1 block w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-slate-700">
                                 <p id="custom-size-validation" class="text-xs mt-1 h-4"></p>
                             </div>
                         </div>
                         <div>
-                            <label for="student-id" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Student identifier field</label>
+                            <label id="student-id-label" for="student-id" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Student identifier field</label>
                             <select id="student-id" class="mt-1 block w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-slate-700"></select>
                         </div>
                         <div class="pt-4 border-t border-slate-200 dark:border-slate-700">
-                            <label for="optimization-level" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Optimization Level</label>
+                            <label id="optimization-level-label" for="optimization-level" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Optimization Level</label>
                             <input type="range" id="optimization-level" min="1" max="4" value="2" class="w-full h-2 bg-slate-200 dark:bg-slate-600 rounded-lg appearance-none cursor-pointer mt-2">
                             <div class="flex justify-between text-xs text-slate-500 dark:text-slate-400 mt-1 px-1">
-                                <span>Fast</span>
-                                <span>Standard</span>
-                                <span>Thorough</span>
-                                <span>Extreme</span>
+                                <span id="opt-fast-label">Fast</span>
+                                <span id="opt-standard-label">Standard</span>
+                                <span id="opt-thorough-label">Thorough</span>
+                                <span id="opt-extreme-label">Extreme</span>
                             </div>
                             <p id="optimization-desc" class="text-xs text-slate-600 dark:text-slate-400 mt-2 h-8"></p>
                             <input type="hidden" id="iterations" value="30000">
@@ -311,13 +318,13 @@
                 <div class="md:col-span-2 bg-slate-50 dark:bg-slate-900/50 p-4 rounded-lg border border-slate-200 dark:border-slate-700">
                     <div class="flex justify-between items-center mb-4 border-b border-slate-200 dark:border-slate-700 pb-2">
                         <div class="flex items-center gap-2">
-                            <h3 class="font-bold text-lg text-slate-800 dark:text-slate-200">2. Set Grouping Rules</h3>
+                            <h3 id="rules-title" class="font-bold text-lg text-slate-800 dark:text-slate-200">2. Set Grouping Rules</h3>
                             <button id="show-help-btn" class="w-6 h-6 bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-400 rounded-full flex items-center justify-center hover:bg-indigo-100 hover:text-indigo-600 dark:hover:bg-indigo-900/50 dark:hover:text-indigo-400 transition-colors" title="View rule explanations">
                                 <i class="fas fa-question text-sm"></i>
                             </button>
                         </div>
                         <button id="add-rule-btn" class="bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 px-3 py-1 rounded-md border border-indigo-600 dark:border-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/50 text-sm font-bold transition-colors">
-                            <i class="fas fa-plus mr-1"></i> Add Rule
+                            <i class="fas fa-plus mr-1"></i> <span id="add-rule-label">Add Rule</span>
                         </button>
                     </div>
                     <div id="rules-container" class="space-y-3"></div>
@@ -325,22 +332,22 @@
             </div>
             <div class="text-center mt-8">
                 <button id="generate-groups-btn" class="w-full md:w-auto bg-green-600 text-white px-8 py-3 rounded-lg font-bold text-lg hover:bg-green-700 transition-transform hover:scale-105">
-                    <i class="fas fa-users-cog mr-2"></i> Generate Groups
+                    <i class="fas fa-users-cog mr-2"></i> <span id="generate-groups-label">Generate Groups</span>
                 </button>
                 <button id="reset-btn" class="w-full md:w-auto bg-slate-500 text-white px-8 py-3 rounded-lg font-bold text-lg hover:bg-slate-600 transition-transform hover:scale-105 mt-4 md:mt-0 md:ml-4">
-                    <i class="fas fa-undo mr-2"></i> Upload New File
+                    <i class="fas fa-undo mr-2"></i> <span id="reset-label">Upload New File</span>
                 </button>
             </div>
             <div id="results-container" class="mt-10 transition-all duration-300 ease-in-out"></div>
         </main>
     </div>
-    <div id="help-modal" class="help-modal-overlay">
-        <div class="help-modal-content">
+    <div id="help-modal" class="help-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="help-title" hidden>
+        <div class="help-modal-content" tabindex="-1">
             <div class="flex justify-between items-center mb-4">
-                <h2 class="text-2xl font-bold text-slate-800 dark:text-slate-200">Rule Explanations</h2>
-                <button id="close-help-btn" class="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 text-2xl">×</button>
+                <h2 id="help-title" class="text-2xl font-bold text-slate-800 dark:text-slate-200">Rule Explanations</h2>
+                <button id="close-help-btn" class="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 text-2xl" aria-label="Close rule explanations">×</button>
             </div>
-            <div class="space-y-4 text-slate-700 dark:text-slate-300">
+            <div id="help-modal-body" class="space-y-4 text-slate-700 dark:text-slate-300">
                 <div>
                     <h4 class="font-bold text-indigo-600 dark:text-indigo-400">Balance</h4>
                     <p class="text-sm mt-1"><strong>Purpose:</strong> To make the <strong class="text-red-600 dark:text-red-400">average value</strong> of a <strong class="text-red-600 dark:text-red-400">numeric field</strong> (e.g., score, height) as close as possible across all groups.
@@ -378,11 +385,25 @@
             </div>
         </div>
     </div>
+    <div id="excel-guide-modal" class="help-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="excel-guide-title" hidden>
+        <div class="help-modal-content" tabindex="-1">
+            <div class="flex justify-between items-center mb-4">
+                <h2 id="excel-guide-title" class="text-2xl font-bold text-slate-800 dark:text-slate-200">Excel File Guide</h2>
+                <button id="close-excel-guide-btn" class="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 text-2xl" aria-label="Close Excel file guide">×</button>
+            </div>
+            <div id="excel-guide-body" class="space-y-4 text-slate-700 dark:text-slate-300"></div>
+            <button id="download-sample-btn" class="mt-6 bg-green-600 hover:bg-green-700 text-white px-5 py-3 rounded-lg font-medium transition-colors inline-flex items-center gap-2">
+                <i class="fas fa-download"></i>
+                <span id="download-sample-label">Download sample Excel</span>
+            </button>
+        </div>
+    </div>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const uploadStage = document.getElementById('upload-stage');
             const editorStage = document.getElementById('editor-stage');
             const fileInput = document.getElementById('file-input');
+            const uploadGuideBtn = document.getElementById('upload-guide-btn');
             const studentIdSelect = document.getElementById('student-id');
             const rulesContainer = document.getElementById('rules-container');
             const resultsContainer = document.getElementById('results-container');
@@ -398,16 +419,502 @@
             const helpModal = document.getElementById('help-modal');
             const showHelpBtn = document.getElementById('show-help-btn');
             const closeHelpBtn = document.getElementById('close-help-btn');
+            const excelGuideModal = document.getElementById('excel-guide-modal');
+            const excelGuideBtn = document.getElementById('excel-guide-btn');
+            const closeExcelGuideBtn = document.getElementById('close-excel-guide-btn');
+            const downloadSampleBtn = document.getElementById('download-sample-btn');
+            const languageToggle = document.getElementById('language-toggle');
             const themeToggle = document.getElementById('theme-toggle');
 
             let studentData = [];
             let columnHeaders = [];
             let ruleCounter = 0;
             let isChartExpanded = false;
+            let lastGroups = null;
+            let lastRules = null;
+            let currentLang = localStorage.getItem('language') === 'zh' ? 'zh' : 'en';
+            let activeModal = null;
+            let modalReturnFocus = null;
+
+            const translations = {
+                en: {
+                    appTitle: 'Smart Grouping Tool',
+                    appSubtitle: 'A tool for intelligently grouping students based on rules.',
+                    excelGuideButtonTitle: 'Excel file guide',
+                    languageToggle: '繁',
+                    languageToggleTitle: 'Switch to Traditional Chinese',
+                    themeToggleTitle: 'Toggle theme',
+                    uploadPrompt: 'Drag & drop your student list (Excel) here',
+                    uploadOr: 'or',
+                    uploadButton: 'Click to select a file',
+                    uploadGuide: 'Excel guide and sample file',
+                    basicSettingsTitle: '1. Basic Settings',
+                    groupingMode: 'Grouping Mode',
+                    groupBySize: 'Group by size',
+                    groupByNumber: 'Group by number of groups',
+                    groupByCustom: 'Custom group sizes',
+                    studentsPerGroup: 'Students per group',
+                    unevenGroups: 'For uneven groups',
+                    preferLarger: 'Prefer larger groups near target size',
+                    preferSmaller: 'Prefer smaller groups near target size',
+                    totalGroups: 'Total number of groups',
+                    customGroupSizes: 'Group sizes (comma-separated)',
+                    customPlaceholder: 'e.g., 5, 5, 4, 4',
+                    studentIdentifier: 'Student identifier field',
+                    optimizationLevel: 'Optimization Level',
+                    optFast: 'Fast',
+                    optStandard: 'Standard',
+                    optThorough: 'Thorough',
+                    optExtreme: 'Extreme',
+                    rulesTitle: '2. Set Grouping Rules',
+                    showHelpTitle: 'View rule explanations',
+                    addRule: 'Add Rule',
+                    generateGroups: 'Generate Groups',
+                    uploadNewFile: 'Upload New File',
+                    helpTitle: 'Rule Explanations',
+                    closeHelp: 'Close rule explanations',
+                    excelGuideTitle: 'Excel File Guide',
+                    closeExcelGuide: 'Close Excel file guide',
+                    downloadSample: 'Download sample Excel',
+                    footerIntro: 'Inspired by the Python version of GroupEng. Copyright © 2025 Hang Wong.',
+                    footerLicense: 'This program is licensed under the MIT License.',
+                    optDesc1: '<strong>Fast</strong>: Good for previews, results may be suboptimal. (~10k iterations)',
+                    optDesc2: '<strong>Standard</strong>: Recommended! A good balance of speed and quality. (~30k iterations)',
+                    optDesc3: '<strong>Thorough</strong>: Use for complex rules, takes longer. (~80k iterations)',
+                    optDesc4: '<strong>Extreme</strong>: For the best possible result, can be slow. (~200k iterations)',
+                    customPositiveIntegers: 'Use positive whole numbers separated by commas.',
+                    customSumMismatch: 'Sum of sizes ({sum}) does not match total students ({total}).',
+                    customTotalMatches: 'Total size matches student count!',
+                    noDataAlert: 'No data found in the Excel file!',
+                    parseErrorAlert: 'Error reading or parsing the Excel file. Please ensure it is a valid format.',
+                    selectValuesLabel: 'Select values',
+                    selectValuesPlaceholder: 'Select values...',
+                    selectAll: 'Select All',
+                    deselectAll: 'Deselect All',
+                    selectedValuesCount: '{values}... ({count})',
+                    noApplicableFields: 'No applicable fields',
+                    balanceStrictness: 'Balance Strictness',
+                    strictLoose: 'Loose',
+                    strictStandard: 'Standard',
+                    strictStrict: 'Strict',
+                    strictVeryStrict: 'Very Strict',
+                    reorderRule: 'Reorder rule',
+                    moveUp: 'Move up',
+                    moveDown: 'Move down',
+                    deleteRule: 'Delete rule',
+                    ruleTypeBalance: 'Balance (numeric)',
+                    ruleTypeDistribute: 'Distribute (categorical)',
+                    ruleTypeCluster: 'Cluster (avoid singles)',
+                    ruleTypeAggregate: 'Aggregate (keep together)',
+                    ruleTypeSeparate: 'Separate (keep apart)',
+                    preparing: 'Preparing to group...',
+                    calculating: 'Calculating group sizes and creating initial groups...',
+                    optimizing: 'Optimizing... ({percent}%)',
+                    groupingComplete: 'Grouping complete. Generating report...',
+                    errorTitle: 'An error occurred!',
+                    validGroupSizeError: "Please set a valid 'Students per group'!",
+                    validNumGroupsError: "Please set a valid 'Total number of groups'!",
+                    tooManyGroupsError: "'Total number of groups' cannot exceed the number of students!",
+                    customSizeSumError: 'Custom group sizes do not sum to the total number of students!',
+                    customSizeValidError: 'Please enter valid custom group sizes!',
+                    aggregateImpossible: 'Aggregate rule impossible: "{value}" has {count} students, but the largest group has {max} seats.',
+                    separateImpossible: 'Separate rule impossible: "{value}" has {count} students, but there are only {groups} groups.',
+                    aggregateLinkedImpossible: 'Aggregate rules impossible: {count} linked students must be together, but the largest group has {max} seats.',
+                    rulesImpossible: 'Rules impossible: "{value}" must be separated, but another rule requires some of them to stay together.',
+                    ruleBalance: 'Balance',
+                    ruleDistribute: 'Distribute',
+                    ruleCluster: 'Cluster',
+                    ruleAggregate: 'Aggregate',
+                    ruleSeparate: 'Separate',
+                    overallSummary: 'Overall Statistics Summary',
+                    systemTotalCost: 'System Total Cost:',
+                    lowerIsBetter: 'lower is better',
+                    groupsWithImperfections: 'groups with imperfections',
+                    classAvgStdDev: 'Class Avg: {mean}, Std Dev of Group Avgs:',
+                    collapseChart: 'Collapse Chart',
+                    expandChart: 'Expand Chart',
+                    ruleDistributionChart: 'Rule Distribution Chart',
+                    chartGoalDistribute: 'Goal: Proportional distribution in each group.',
+                    chartGoalCluster: 'Goal: Avoid singles (group count should be 0 or >1).',
+                    chartGoalAggregate: 'Goal: All members should be in the same group.',
+                    chartGoalSeparate: 'Goal: All members should be in different groups.',
+                    groupLabel: 'Group {number}',
+                    studentCount: '{count} student(s)',
+                    downloadResults: 'Download Grouping Results (Excel)',
+                    groupingResults: 'Grouping Results',
+                    groupTitle: 'Group {number} ({count} members)',
+                    avgLabel: '{field} Avg: {value}',
+                    resultGroupNumber: 'Group Number',
+                    resultSheetName: 'Grouping Results',
+                    resultFileName: 'Grouping_Results.xlsx',
+                    sampleSheetName: 'Sample Students',
+                    sampleFileName: 'Smart_Grouping_Tool_Sample.xlsx',
+                    notAvailable: 'N/A',
+                    helpHTML: `
+                        <div>
+                            <h4 class="font-bold text-indigo-600 dark:text-indigo-400">Balance</h4>
+                            <p class="text-sm mt-1"><strong>Purpose:</strong> Make the <strong class="text-red-600 dark:text-red-400">average value</strong> of a numeric field, such as score or height, close across all groups.</p>
+                            <p class="text-xs mt-1 bg-slate-100 dark:bg-slate-700 p-2 rounded"><strong>Example:</strong> Select "Midterm Score" to create academically mixed groups with similar average scores.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-indigo-600 dark:text-indigo-400">Distribute</h4>
+                            <p class="text-sm mt-1"><strong>Purpose:</strong> Spread a categorical field, such as gender or class, proportionally across groups.</p>
+                            <p class="text-xs mt-1 bg-slate-100 dark:bg-slate-700 p-2 rounded"><strong>Example:</strong> Select "Gender" and check "Male" and "Female" so each group follows the class ratio as closely as possible.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-indigo-600 dark:text-indigo-400">Cluster</h4>
+                            <p class="text-sm mt-1"><strong>Purpose:</strong> Avoid leaving exactly one student of a chosen category alone in a group.</p>
+                            <p class="text-xs mt-1 bg-slate-100 dark:bg-slate-700 p-2 rounded"><strong>Example:</strong> Select "Club" and check "Basketball". A group will have either zero or at least two basketball club members.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-indigo-600 dark:text-indigo-400">Aggregate</h4>
+                            <p class="text-sm mt-1"><strong>Purpose:</strong> Strongly prefer students with a chosen value to stay in the same group.</p>
+                            <p class="text-xs mt-1 bg-slate-100 dark:bg-slate-700 p-2 rounded"><strong>Example:</strong> Select "Project ID" and check "A01" to keep project teammates together where possible.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-indigo-600 dark:text-indigo-400">Separate</h4>
+                            <p class="text-sm mt-1"><strong>Purpose:</strong> Strongly prefer students with a chosen value to be placed in different groups.</p>
+                            <p class="text-xs mt-1 bg-slate-100 dark:bg-slate-700 p-2 rounded"><strong>Example:</strong> Select "Role" and check "Team Leader" so each group has at most one leader where possible.</p>
+                        </div>
+                    `,
+                    excelGuideHTML: `
+                        <div>
+                            <h3 class="font-bold text-lg text-indigo-600 dark:text-indigo-400 mb-2">Required format</h3>
+                            <ul class="list-disc pl-5 space-y-1 text-sm">
+                                <li>Use an <strong>.xlsx</strong> file.</li>
+                                <li>The first row must contain column headers.</li>
+                                <li>Each row after that should represent one student.</li>
+                                <li>Avoid merged cells and empty header cells.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-indigo-600 dark:text-indigo-400 mb-2">Useful columns</h3>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-sm border-collapse">
+                                    <thead><tr class="bg-slate-100 dark:bg-slate-700"><th class="border border-slate-300 dark:border-slate-600 p-2 text-left">Column</th><th class="border border-slate-300 dark:border-slate-600 p-2 text-left">Used for</th></tr></thead>
+                                    <tbody>
+                                        <tr><td class="border border-slate-300 dark:border-slate-600 p-2">Student ID / Name</td><td class="border border-slate-300 dark:border-slate-600 p-2">Student identifier</td></tr>
+                                        <tr><td class="border border-slate-300 dark:border-slate-600 p-2">Score</td><td class="border border-slate-300 dark:border-slate-600 p-2">Balance rule</td></tr>
+                                        <tr><td class="border border-slate-300 dark:border-slate-600 p-2">Gender / Class / Club</td><td class="border border-slate-300 dark:border-slate-600 p-2">Distribute or Cluster rules</td></tr>
+                                        <tr><td class="border border-slate-300 dark:border-slate-600 p-2">Project ID / Role</td><td class="border border-slate-300 dark:border-slate-600 p-2">Aggregate or Separate rules</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-indigo-600 dark:text-indigo-400 mb-2">Tips</h3>
+                            <ul class="list-disc pl-5 space-y-1 text-sm">
+                                <li>Keep numeric scores as plain numbers where possible.</li>
+                                <li>If formulas are used, make sure the displayed values are correct before upload.</li>
+                                <li>Download the sample file below if you want a ready-made template.</li>
+                            </ul>
+                        </div>
+                    `
+                },
+                zh: {
+                    appTitle: '智慧分組工具',
+                    appSubtitle: '一個可按規則對學生進行智能分組的工具。',
+                    excelGuideButtonTitle: 'Excel 檔案格式說明',
+                    languageToggle: 'EN',
+                    languageToggleTitle: '切換至英文',
+                    themeToggleTitle: '切換深色/淺色模式',
+                    uploadPrompt: '將學生名單 (Excel) 拖曳到此處',
+                    uploadOr: '或',
+                    uploadButton: '點擊選擇檔案',
+                    uploadGuide: 'Excel 格式說明及範例檔案',
+                    basicSettingsTitle: '1. 設定基本選項',
+                    groupingMode: '分組模式',
+                    groupBySize: '按人數分組',
+                    groupByNumber: '按小組數分組',
+                    groupByCustom: '自訂各小組人數',
+                    studentsPerGroup: '每組人數',
+                    unevenGroups: '人數不均時',
+                    preferLarger: '優先產生較多人的組',
+                    preferSmaller: '優先產生較少人的組',
+                    totalGroups: '小組總數',
+                    customGroupSizes: '各小組人數 (以逗號分隔)',
+                    customPlaceholder: '例如: 5, 5, 4, 4',
+                    studentIdentifier: '學生識別欄位',
+                    optimizationLevel: '優化程度',
+                    optFast: '快速',
+                    optStandard: '標準',
+                    optThorough: '深入',
+                    optExtreme: '極致',
+                    rulesTitle: '2. 設定分組規則',
+                    showHelpTitle: '查看規則說明',
+                    addRule: '新增規則',
+                    generateGroups: '產生分組',
+                    uploadNewFile: '上載新檔案',
+                    helpTitle: '規則說明',
+                    closeHelp: '關閉規則說明',
+                    excelGuideTitle: 'Excel 檔案格式說明',
+                    closeExcelGuide: '關閉 Excel 檔案格式說明',
+                    downloadSample: '下載範例 Excel',
+                    footerIntro: '本程式基於 Python 版 GroupEng 改編。Copyright © 2025 Hang Wong。',
+                    footerLicense: '本程式以 MIT License 授權發布。',
+                    optDesc1: '<strong>快速</strong>：適合快速預覽，結果可能未夠理想。（約 1 萬次迭代）',
+                    optDesc2: '<strong>標準</strong>：建議使用，速度同品質較平衡。（約 3 萬次迭代）',
+                    optDesc3: '<strong>深入</strong>：適合較複雜規則，需時較長。（約 8 萬次迭代）',
+                    optDesc4: '<strong>極致</strong>：追求更佳結果，可能較慢。（約 20 萬次迭代）',
+                    customPositiveIntegers: '請輸入以逗號分隔的正整數。',
+                    customSumMismatch: '輸入總人數 ({sum}) 與學生總數 ({total}) 不符。',
+                    customTotalMatches: '人數總和正確！',
+                    noDataAlert: 'Excel 檔案中沒有找到資料！',
+                    parseErrorAlert: '讀取或解析 Excel 檔案時發生錯誤，請確認檔案格式是否正確。',
+                    selectValuesLabel: '選擇數值',
+                    selectValuesPlaceholder: '選擇數值...',
+                    selectAll: '全選',
+                    deselectAll: '取消全選',
+                    selectedValuesCount: '{values}...（共 {count} 項）',
+                    noApplicableFields: '沒有適用欄位',
+                    balanceStrictness: '均衡嚴格程度',
+                    strictLoose: '寬鬆',
+                    strictStandard: '標準',
+                    strictStrict: '嚴格',
+                    strictVeryStrict: '非常嚴格',
+                    reorderRule: '調整規則排序',
+                    moveUp: '上移',
+                    moveDown: '下移',
+                    deleteRule: '刪除規則',
+                    ruleTypeBalance: '數值均衡 (Balance)',
+                    ruleTypeDistribute: '類別均分 (Distribute)',
+                    ruleTypeCluster: '避免落單 (Cluster)',
+                    ruleTypeAggregate: '強制同組 (Aggregate)',
+                    ruleTypeSeparate: '強制不同組 (Separate)',
+                    preparing: '正在準備分組...',
+                    calculating: '計算分組大小並建立初始小組...',
+                    optimizing: '正在優化...（{percent}%）',
+                    groupingComplete: '分組完成，正在產生報告...',
+                    errorTitle: '發生錯誤！',
+                    validGroupSizeError: '請設定有效的「每組人數」！',
+                    validNumGroupsError: '請設定有效的「小組總數」！',
+                    tooManyGroupsError: '「小組總數」不能多過學生人數！',
+                    customSizeSumError: '自訂各小組人數總和不正確！',
+                    customSizeValidError: '請輸入有效的自訂人數！',
+                    aggregateImpossible: '強制同組規則不可行：「{value}」有 {count} 位學生，但最大小組只有 {max} 個位置。',
+                    separateImpossible: '強制不同組規則不可行：「{value}」有 {count} 位學生，但只有 {groups} 個小組。',
+                    aggregateLinkedImpossible: '強制同組規則不可行：{count} 位互相關聯的學生必須同組，但最大小組只有 {max} 個位置。',
+                    rulesImpossible: '規則不可行：「{value}」必須分開，但另一條規則要求其中部分學生同組。',
+                    ruleBalance: '數值均衡 (Balance)',
+                    ruleDistribute: '類別均分 (Distribute)',
+                    ruleCluster: '避免落單 (Cluster)',
+                    ruleAggregate: '強制同組 (Aggregate)',
+                    ruleSeparate: '強制不同組 (Separate)',
+                    overallSummary: '整體統計摘要',
+                    systemTotalCost: '系統總成本：',
+                    lowerIsBetter: '越低越好',
+                    groupsWithImperfections: '個未達完美的小組',
+                    classAvgStdDev: '班級平均：{mean}，小組平均之標準差：',
+                    collapseChart: '收合圖表',
+                    expandChart: '展開圖表',
+                    ruleDistributionChart: '規則分佈圖表',
+                    chartGoalDistribute: '目標：各數值在每組中佔比均衡。',
+                    chartGoalCluster: '目標：指定的數值不要落單（每組 0 人或多於 1 人）。',
+                    chartGoalAggregate: '目標：指定的數值要盡量全部分在同一組。',
+                    chartGoalSeparate: '目標：指定的數值要盡量分在不同組。',
+                    groupLabel: '第 {number} 組',
+                    studentCount: '{count} 人',
+                    downloadResults: '下載分組結果 (Excel)',
+                    groupingResults: '分組結果',
+                    groupTitle: '第 {number} 組（{count} 人）',
+                    avgLabel: '{field}平均：{value}',
+                    resultGroupNumber: '組別編號',
+                    resultSheetName: '分組結果',
+                    resultFileName: '分組結果.xlsx',
+                    sampleSheetName: '學生範例',
+                    sampleFileName: '智慧分組工具_範例.xlsx',
+                    notAvailable: '不適用',
+                    helpHTML: `
+                        <div>
+                            <h4 class="font-bold text-indigo-600 dark:text-indigo-400">數值均衡 (Balance)</h4>
+                            <p class="text-sm mt-1"><strong>用途：</strong>令分組後每組在某個<strong class="text-red-600 dark:text-red-400">數值欄位</strong>，例如成績或身高，平均值盡量接近。</p>
+                            <p class="text-xs mt-1 bg-slate-100 dark:bg-slate-700 p-2 rounded"><strong>例子：</strong>選擇「期中成績」，系統會嘗試令各組平均成績接近，做到異質分組。</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-indigo-600 dark:text-indigo-400">類別均分 (Distribute)</h4>
+                            <p class="text-sm mt-1"><strong>用途：</strong>將性別、班別等<strong class="text-red-600 dark:text-red-400">分類欄位</strong>按全班比例分散到各組。</p>
+                            <p class="text-xs mt-1 bg-slate-100 dark:bg-slate-700 p-2 rounded"><strong>例子：</strong>選擇「性別」並勾選「男」「女」，系統會嘗試令每組男女比例接近全班比例。</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-indigo-600 dark:text-indigo-400">避免落單 (Cluster)</h4>
+                            <p class="text-sm mt-1"><strong>用途：</strong>避免某類學生在一組入面只有 1 個人。</p>
+                            <p class="text-xs mt-1 bg-slate-100 dark:bg-slate-700 p-2 rounded"><strong>例子：</strong>選擇「社團」並勾選「籃球社」，每組會盡量係 0 個或至少 2 個籃球社學生。</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-indigo-600 dark:text-indigo-400">強制同組 (Aggregate)</h4>
+                            <p class="text-sm mt-1"><strong>用途：</strong>強烈偏好將具有相同指定數值的學生放在同一組。</p>
+                            <p class="text-xs mt-1 bg-slate-100 dark:bg-slate-700 p-2 rounded"><strong>例子：</strong>選擇「專題編號」並勾選「A01」，系統會盡量令同一專題學生同組。</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-indigo-600 dark:text-indigo-400">強制不同組 (Separate)</h4>
+                            <p class="text-sm mt-1"><strong>用途：</strong>強烈偏好將具有相同指定數值的學生分到不同組。</p>
+                            <p class="text-xs mt-1 bg-slate-100 dark:bg-slate-700 p-2 rounded"><strong>例子：</strong>選擇「職務」並勾選「組長」，系統會盡量令每組最多一位組長。</p>
+                        </div>
+                    `,
+                    excelGuideHTML: `
+                        <div>
+                            <h3 class="font-bold text-lg text-indigo-600 dark:text-indigo-400 mb-2">必要格式</h3>
+                            <ul class="list-disc pl-5 space-y-1 text-sm">
+                                <li>請使用 <strong>.xlsx</strong> 檔案。</li>
+                                <li>第一列必須係欄位名稱。</li>
+                                <li>第二列開始，每一列代表一位學生。</li>
+                                <li>避免合併儲存格同空白欄位名稱。</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-indigo-600 dark:text-indigo-400 mb-2">建議欄位</h3>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-sm border-collapse">
+                                    <thead><tr class="bg-slate-100 dark:bg-slate-700"><th class="border border-slate-300 dark:border-slate-600 p-2 text-left">欄位</th><th class="border border-slate-300 dark:border-slate-600 p-2 text-left">用途</th></tr></thead>
+                                    <tbody>
+                                        <tr><td class="border border-slate-300 dark:border-slate-600 p-2">學號 / 姓名</td><td class="border border-slate-300 dark:border-slate-600 p-2">學生識別欄位</td></tr>
+                                        <tr><td class="border border-slate-300 dark:border-slate-600 p-2">成績</td><td class="border border-slate-300 dark:border-slate-600 p-2">數值均衡規則</td></tr>
+                                        <tr><td class="border border-slate-300 dark:border-slate-600 p-2">性別 / 班別 / 社團</td><td class="border border-slate-300 dark:border-slate-600 p-2">類別均分或避免落單規則</td></tr>
+                                        <tr><td class="border border-slate-300 dark:border-slate-600 p-2">專題編號 / 職務</td><td class="border border-slate-300 dark:border-slate-600 p-2">強制同組或強制不同組規則</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-indigo-600 dark:text-indigo-400 mb-2">小貼士</h3>
+                            <ul class="list-disc pl-5 space-y-1 text-sm">
+                                <li>成績等數值欄位最好保持為普通數字。</li>
+                                <li>如果使用公式，請先確認顯示值正確。</li>
+                                <li>你可以下載下方範例檔，直接按格式改成自己班別資料。</li>
+                            </ul>
+                        </div>
+                    `
+                }
+            };
+
+            function t(key, params = {}) {
+                const template = translations[currentLang][key] || translations.en[key] || key;
+                return template.replace(/\{(\w+)\}/g, (_, name) => params[name] ?? '');
+            }
+
+            function setText(id, key) {
+                const el = document.getElementById(id);
+                if (el) el.textContent = t(key);
+            }
+
+            function setTitle(el, key) {
+                if (el) el.title = t(key);
+            }
+
+            function setSelectOption(selectId, value, key) {
+                const option = document.querySelector(`#${selectId} option[value="${value}"]`);
+                if (option) option.textContent = t(key);
+            }
+
+            function applyLanguage() {
+                document.documentElement.lang = currentLang === 'zh' ? 'zh-Hant' : 'en';
+                document.title = t('appTitle');
+                setText('app-title', 'appTitle');
+                setText('app-subtitle', 'appSubtitle');
+                setText('upload-prompt', 'uploadPrompt');
+                setText('upload-or', 'uploadOr');
+                setText('upload-btn', 'uploadButton');
+                setText('upload-guide-label', 'uploadGuide');
+                setText('basic-settings-title', 'basicSettingsTitle');
+                setText('grouping-mode-label', 'groupingMode');
+                setText('group-by-size-label', 'groupBySize');
+                setText('group-by-number-label', 'groupByNumber');
+                setText('group-by-custom-label', 'groupByCustom');
+                setText('group-size-label', 'studentsPerGroup');
+                setText('uneven-strategy-label', 'unevenGroups');
+                setText('number-of-groups-label', 'totalGroups');
+                setText('custom-group-sizes-label', 'customGroupSizes');
+                setText('student-id-label', 'studentIdentifier');
+                setText('optimization-level-label', 'optimizationLevel');
+                setText('opt-fast-label', 'optFast');
+                setText('opt-standard-label', 'optStandard');
+                setText('opt-thorough-label', 'optThorough');
+                setText('opt-extreme-label', 'optExtreme');
+                setText('rules-title', 'rulesTitle');
+                setText('add-rule-label', 'addRule');
+                setText('generate-groups-label', 'generateGroups');
+                setText('reset-label', 'uploadNewFile');
+                setText('help-title', 'helpTitle');
+                setText('excel-guide-title', 'excelGuideTitle');
+                setText('download-sample-label', 'downloadSample');
+                closeHelpBtn.setAttribute('aria-label', t('closeHelp'));
+                closeHelpBtn.title = t('closeHelp');
+                closeExcelGuideBtn.setAttribute('aria-label', t('closeExcelGuide'));
+                closeExcelGuideBtn.title = t('closeExcelGuide');
+                document.getElementById('custom-group-sizes').placeholder = t('customPlaceholder');
+                document.getElementById('help-modal-body').innerHTML = t('helpHTML');
+                document.getElementById('excel-guide-body').innerHTML = t('excelGuideHTML');
+                document.getElementById('footer-intro').textContent = t('footerIntro');
+                document.getElementById('footer-license').textContent = t('footerLicense');
+                languageToggle.textContent = t('languageToggle');
+                setTitle(languageToggle, 'languageToggleTitle');
+                setTitle(excelGuideBtn, 'excelGuideButtonTitle');
+                setTitle(themeToggle, 'themeToggleTitle');
+                setTitle(showHelpBtn, 'showHelpTitle');
+                setSelectOption('uneven-strategy', 'high', 'preferLarger');
+                setSelectOption('uneven-strategy', 'low', 'preferSmaller');
+                rulesContainer.querySelectorAll('.rule-item').forEach(localizeRuleItem);
+                optimizationLevelSlider.dispatchEvent(new Event('input'));
+                validateCustomSizes();
+                if (lastGroups && lastRules) displayResults(lastGroups, lastRules);
+            }
+
+            function getFocusableElements(container) {
+                return Array.from(container.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+                    .filter(el => !el.disabled && el.getClientRects().length > 0);
+            }
+
+            function openModal(modal, opener) {
+                modalReturnFocus = opener || document.activeElement;
+                activeModal = modal;
+                modal.hidden = false;
+                modal.classList.add('visible');
+                const focusTarget = getFocusableElements(modal)[0] || modal.querySelector('[tabindex="-1"]');
+                if (focusTarget) focusTarget.focus();
+            }
+
+            function closeModal(modal = activeModal) {
+                if (!modal) return;
+                modal.classList.remove('visible');
+                modal.hidden = true;
+                activeModal = null;
+                if (modalReturnFocus && typeof modalReturnFocus.focus === 'function') {
+                    modalReturnFocus.focus();
+                }
+                modalReturnFocus = null;
+            }
+
+            document.addEventListener('keydown', (e) => {
+                if (!activeModal) return;
+                if (e.key === 'Escape') {
+                    e.preventDefault();
+                    closeModal();
+                    return;
+                }
+                if (e.key !== 'Tab') return;
+                const focusable = getFocusableElements(activeModal);
+                if (focusable.length === 0) return;
+                const first = focusable[0];
+                const last = focusable[focusable.length - 1];
+                if (!focusable.includes(document.activeElement)) {
+                    e.preventDefault();
+                    (e.shiftKey ? last : first).focus();
+                } else if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
+            });
 
             document.getElementById('upload-btn').addEventListener('click', () => fileInput.click());
             document.getElementById('drop-zone').addEventListener('click', (e) => {
-                if (e.target.id !== 'upload-btn') fileInput.click();
+                if (!e.target.closest('button')) fileInput.click();
+            });
+            uploadGuideBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                openModal(excelGuideModal, uploadGuideBtn);
             });
             fileInput.addEventListener('change', (e) => handleFile(e.target.files[0]));
             document.getElementById('drop-zone').addEventListener('dragover', (e) => {
@@ -438,19 +945,19 @@
                 const level = optimizationLevelSlider.value;
                 const levelMap = {
                     '1': {
-                        desc: '<strong>Fast</strong>: Good for previews, results may be suboptimal. (~10k iterations)',
+                        desc: t('optDesc1'),
                         iterations: 10000
                     },
                     '2': {
-                        desc: '<strong>Standard</strong>: Recommended! A good balance of speed and quality. (~30k iterations)',
+                        desc: t('optDesc2'),
                         iterations: 30000
                     },
                     '3': {
-                        desc: '<strong>Thorough</strong>: Use for complex rules, takes longer. (~80k iterations)',
+                        desc: t('optDesc3'),
                         iterations: 80000
                     },
                     '4': {
-                        desc: '<strong>Extreme</strong>: For the best possible result, can be slow. (~200k iterations)',
+                        desc: t('optDesc4'),
                         iterations: 200000
                     }
                 };
@@ -463,18 +970,35 @@
                 optimizationLevelSlider.dispatchEvent(new Event('input'));
             }
 
-            showHelpBtn.addEventListener('click', () => helpModal.classList.add('visible'));
-            closeHelpBtn.addEventListener('click', () => helpModal.classList.remove('visible'));
+            showHelpBtn.addEventListener('click', () => openModal(helpModal, showHelpBtn));
+            closeHelpBtn.addEventListener('click', () => closeModal(helpModal));
             helpModal.addEventListener('click', (e) => {
                 if (e.target === helpModal) {
-                    helpModal.classList.remove('visible');
+                    closeModal(helpModal);
                 }
+            });
+
+            excelGuideBtn.addEventListener('click', () => openModal(excelGuideModal, excelGuideBtn));
+            closeExcelGuideBtn.addEventListener('click', () => closeModal(excelGuideModal));
+            excelGuideModal.addEventListener('click', (e) => {
+                if (e.target === excelGuideModal) {
+                    closeModal(excelGuideModal);
+                }
+            });
+            downloadSampleBtn.addEventListener('click', generateAndDownloadSampleExcel);
+
+            languageToggle.addEventListener('click', () => {
+                currentLang = currentLang === 'zh' ? 'en' : 'zh';
+                localStorage.setItem('language', currentLang);
+                applyLanguage();
             });
 
             themeToggle.addEventListener('click', () => {
                 const isDark = document.documentElement.classList.toggle('dark');
                 localStorage.setItem('theme', isDark ? 'dark' : 'light');
             });
+
+            applyLanguage();
 
             async function updateStatus(message) {
                 const statusP = resultsContainer.querySelector('p');
@@ -559,17 +1083,20 @@
                     return;
                 }
                 if (sizes.some(isNaN)) {
-                    customSizeValidation.textContent = 'Use positive whole numbers separated by commas.';
+                    customSizeValidation.textContent = t('customPositiveIntegers');
                     customSizeValidation.classList.add('text-red-600');
                     customSizeValidation.classList.remove('text-green-600');
                     generateGroupsBtn.disabled = true;
                 } else if (sum !== studentData.length) {
-                    customSizeValidation.textContent = `Sum of sizes (${sum}) does not match total students (${studentData.length}).`;
+                    customSizeValidation.textContent = t('customSumMismatch', {
+                        sum,
+                        total: studentData.length
+                    });
                     customSizeValidation.classList.add('text-red-600');
                     customSizeValidation.classList.remove('text-green-600');
                     generateGroupsBtn.disabled = true;
                 } else {
-                    customSizeValidation.textContent = 'Total size matches student count!';
+                    customSizeValidation.textContent = t('customTotalMatches');
                     customSizeValidation.classList.remove('text-red-600');
                     customSizeValidation.classList.add('text-green-600');
                     generateGroupsBtn.disabled = false;
@@ -591,7 +1118,7 @@
                             defval: null
                         });
                         if (jsonData.length === 0) {
-                            alert('No data found in the Excel file!');
+                            alert(t('noDataAlert'));
                             return;
                         }
                         studentData = jsonData.map(row => {
@@ -609,7 +1136,7 @@
                         columnHeaders = Object.keys(studentData[0]);
                         setupEditorUI();
                     } catch (err) {
-                        alert('Error reading or parsing the Excel file. Please ensure it is a valid format.');
+                        alert(t('parseErrorAlert'));
                         console.error(err);
                     }
                 };
@@ -630,6 +1157,68 @@
                 }
             }
 
+            function localizeRuleItem(ruleItem) {
+                const typeLabels = {
+                    Balance: 'ruleTypeBalance',
+                    Distribute: 'ruleTypeDistribute',
+                    Cluster: 'ruleTypeCluster',
+                    Aggregate: 'ruleTypeAggregate',
+                    Separate: 'ruleTypeSeparate'
+                };
+                const strictnessLabels = {
+                    '0.75': 'strictLoose',
+                    '0.5': 'strictStandard',
+                    '0.25': 'strictStrict',
+                    '0.15': 'strictVeryStrict'
+                };
+                const reorder = ruleItem.querySelector('.rule-reorder');
+                if (reorder) reorder.title = t('reorderRule');
+                ruleItem.querySelectorAll('.rule-move-btn').forEach(btn => {
+                    btn.title = t(btn.dataset.direction === 'up' ? 'moveUp' : 'moveDown');
+                });
+                const deleteBtn = ruleItem.querySelector('.delete-rule-btn');
+                if (deleteBtn) deleteBtn.title = t('deleteRule');
+                const typeSelect = ruleItem.querySelector('.rule-type-select');
+                if (typeSelect) {
+                    Array.from(typeSelect.options).forEach(option => {
+                        option.textContent = t(typeLabels[option.value] || option.value);
+                    });
+                }
+                const fieldSelect = ruleItem.querySelector('.rule-field-select');
+                if (fieldSelect && fieldSelect.options.length === 1 && !fieldSelect.options[0].value) {
+                    fieldSelect.options[0].textContent = t('noApplicableFields');
+                }
+                const strictnessLabel = ruleItem.querySelector('.strictness-label');
+                if (strictnessLabel) strictnessLabel.textContent = t('balanceStrictness');
+                const strictnessSelect = ruleItem.querySelector('.rule-strictness-select');
+                if (strictnessSelect) {
+                    Array.from(strictnessSelect.options).forEach(option => {
+                        option.textContent = t(strictnessLabels[option.value] || option.value);
+                    });
+                }
+                const valueLabel = ruleItem.querySelector('.value-selector-label');
+                if (valueLabel) valueLabel.textContent = t('selectValuesLabel');
+                const selectAllBtn = ruleItem.querySelector('.select-all-btn');
+                if (selectAllBtn) selectAllBtn.textContent = t('selectAll');
+                const deselectAllBtn = ruleItem.querySelector('.deselect-all-btn');
+                if (deselectAllBtn) deselectAllBtn.textContent = t('deselectAll');
+                const selectBox = ruleItem.querySelector('.select-box');
+                const checkboxes = ruleItem.querySelectorAll('.value-multiselect input[type="checkbox"]');
+                if (selectBox && checkboxes.length > 0) {
+                    const selected = Array.from(checkboxes).filter(cb => cb.checked).map(cb => cb.parentElement.textContent.trim());
+                    if (selected.length === 0) {
+                        selectBox.textContent = t('selectValuesPlaceholder');
+                    } else if (selected.length > 2) {
+                        selectBox.textContent = t('selectedValuesCount', {
+                            values: selected.slice(0, 2).join(', '),
+                            count: selected.length
+                        });
+                    } else {
+                        selectBox.textContent = selected.join(', ');
+                    }
+                }
+            }
+
             function createRuleItem(defaultRule = {}) {
                 ruleCounter++;
                 const ruleItem = document.createElement('div');
@@ -637,22 +1226,22 @@
                 ruleItem.className = 'rule-item bg-white dark:bg-slate-800 p-3 rounded-md border border-slate-200 dark:border-slate-700 grid grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)_auto] items-center gap-3';
 
                 ruleItem.innerHTML = `
-                    <div class="flex flex-col gap-1" title="Reorder rule">
-                       <button class="rule-move-btn" data-direction="up" title="Move up"><i class="fas fa-chevron-up text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400"></i></button>
-                       <button class="rule-move-btn" data-direction="down" title="Move down"><i class="fas fa-chevron-down text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400"></i></button>
+                    <div class="rule-reorder flex flex-col gap-1" title="${escapeHTML(t('reorderRule'))}">
+                       <button class="rule-move-btn" data-direction="up" title="${escapeHTML(t('moveUp'))}"><i class="fas fa-chevron-up text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400"></i></button>
+                       <button class="rule-move-btn" data-direction="down" title="${escapeHTML(t('moveDown'))}"><i class="fas fa-chevron-down text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400"></i></button>
                     </div>
                     <div class="flex flex-col gap-2">
                         <select class="rule-type-select w-full px-2 py-1 border border-slate-300 dark:border-slate-600 rounded-md text-sm bg-white dark:bg-slate-700">
-                            <option value="Balance">Balance (numeric)</option>
-                            <option value="Distribute">Distribute (categorical)</option>
-                            <option value="Cluster">Cluster (avoid singles)</option>
-                            <option value="Aggregate">Aggregate (keep together)</option>
-                            <option value="Separate">Separate (keep apart)</option>
+                            <option value="Balance">${escapeHTML(t('ruleTypeBalance'))}</option>
+                            <option value="Distribute">${escapeHTML(t('ruleTypeDistribute'))}</option>
+                            <option value="Cluster">${escapeHTML(t('ruleTypeCluster'))}</option>
+                            <option value="Aggregate">${escapeHTML(t('ruleTypeAggregate'))}</option>
+                            <option value="Separate">${escapeHTML(t('ruleTypeSeparate'))}</option>
                         </select>
                         <select class="rule-field-select w-full px-2 py-1 border border-slate-300 dark:border-slate-600 rounded-md text-sm bg-white dark:bg-slate-700"></select>
                     </div>
                     <div class="rule-options-container-wrapper relative"></div>
-                    <button class="delete-rule-btn text-red-500 hover:text-red-700 ml-auto" title="Delete rule"><i class="fas fa-trash-alt"></i></button>
+                    <button class="delete-rule-btn text-red-500 hover:text-red-700 ml-auto" title="${escapeHTML(t('deleteRule'))}"><i class="fas fa-trash-alt"></i></button>
                 `;
 
                 rulesContainer.appendChild(ruleItem);
@@ -673,13 +1262,13 @@
 
                     const selectId = `multiselect-${ruleCounter}`;
                     optionsWrapper.innerHTML = `
-                        <label class="block text-xs text-slate-500 dark:text-slate-400 mb-1">Select values</label>
+                        <label class="value-selector-label block text-xs text-slate-500 dark:text-slate-400 mb-1">${escapeHTML(t('selectValuesLabel'))}</label>
                         <div id="${selectId}" class="value-multiselect">
-                            <div class="select-box text-sm text-slate-500 dark:text-slate-400">Select values...</div>
+                            <div class="select-box text-sm text-slate-500 dark:text-slate-400">${escapeHTML(t('selectValuesPlaceholder'))}</div>
                             <div class="options-container">
                                 <div class="p-2 flex justify-between border-b border-slate-200 dark:border-slate-600">
-                                    <button class="select-all-btn text-xs text-blue-600 dark:text-blue-400 hover:underline">Select All</button>
-                                    <button class="deselect-all-btn text-xs text-blue-600 dark:text-blue-400 hover:underline">Deselect All</button>
+                                    <button class="select-all-btn text-xs text-blue-600 dark:text-blue-400 hover:underline">${escapeHTML(t('selectAll'))}</button>
+                                    <button class="deselect-all-btn text-xs text-blue-600 dark:text-blue-400 hover:underline">${escapeHTML(t('deselectAll'))}</button>
                                 </div>
                             </div>
                         </div>
@@ -703,9 +1292,12 @@
                     const updateSelectBoxText = () => {
                         const selected = Array.from(checkboxes).filter(cb => cb.checked).map(cb => cb.parentElement.textContent.trim());
                         if (selected.length === 0) {
-                            selectBox.textContent = 'Select values...';
+                            selectBox.textContent = t('selectValuesPlaceholder');
                         } else if (selected.length > 2) {
-                            selectBox.textContent = `${selected.slice(0, 2).join(', ')}... (${selected.length})`;
+                            selectBox.textContent = t('selectedValuesCount', {
+                                values: selected.slice(0, 2).join(', '),
+                                count: selected.length
+                            });
                         } else {
                             selectBox.textContent = selected.join(', ');
                         }
@@ -749,7 +1341,7 @@
 
                     const applicableHeaders = isBalance ? columnHeaders.filter(h => studentData.some(s => toFiniteNumber(s[h]) !== null)) : columnHeaders;
                     const currentFieldValue = fieldSelect.value;
-                    populateSelect(fieldSelect, applicableHeaders, 'No applicable fields');
+                    populateSelect(fieldSelect, applicableHeaders, t('noApplicableFields'));
 
                     if (applicableHeaders.includes(currentFieldValue)) {
                         fieldSelect.value = currentFieldValue;
@@ -761,12 +1353,12 @@
 
                     if (isBalance) {
                         optionsWrapper.innerHTML = `
-                            <label class="block text-xs text-slate-500 dark:text-slate-400 mb-1">Balance Strictness</label>
+                            <label class="strictness-label block text-xs text-slate-500 dark:text-slate-400 mb-1">${escapeHTML(t('balanceStrictness'))}</label>
                             <select class="rule-strictness-select w-full px-2 py-1 border border-slate-300 dark:border-slate-600 rounded-md text-sm bg-white dark:bg-slate-700">
-                                <option value="0.75">Loose</option>
-                                <option value="0.5" selected>Standard</option>
-                                <option value="0.25">Strict</option>
-                                <option value="0.15">Very Strict</option>
+                                <option value="0.75">${escapeHTML(t('strictLoose'))}</option>
+                                <option value="0.5" selected>${escapeHTML(t('strictStandard'))}</option>
+                                <option value="0.25">${escapeHTML(t('strictStrict'))}</option>
+                                <option value="0.15">${escapeHTML(t('strictVeryStrict'))}</option>
                             </select>
                         `;
                     } else {
@@ -881,7 +1473,9 @@
 
                 for (let i = 0; i < iterations; i++) {
                     if (i % 1000 === 0) {
-                        await updateStatus(`Optimizing... (${Math.round(i / iterations * 100)}%)`);
+                        await updateStatus(t('optimizing', {
+                            percent: Math.round(i / iterations * 100)
+                        }));
                     }
 
                     const g1 = groups[Math.floor(Math.random() * groups.length)];
@@ -1025,10 +1619,12 @@
 
             async function runGroupingAlgorithm() {
                 resultsContainer.style.minHeight = '60vh';
-                resultsContainer.innerHTML = `<div class="text-center p-8"><i class="fas fa-spinner fa-spin text-3xl text-indigo-600 dark:text-indigo-400"></i><p class="mt-2">Preparing to group...</p></div>`;
+                resultsContainer.innerHTML = `<div class="text-center p-8"><i class="fas fa-spinner fa-spin text-3xl text-indigo-600 dark:text-indigo-400"></i><p class="mt-2">${escapeHTML(t('preparing'))}</p></div>`;
                 await new Promise(resolve => setTimeout(resolve, 50));
 
                 try {
+                    lastGroups = null;
+                    lastRules = null;
                     const iterations = parseInt(document.getElementById('iterations').value, 10) || 30000;
                     const rules = Array.from(rulesContainer.querySelectorAll('.rule-item')).map(item => {
                         const type = item.querySelector('.rule-type-select').value;
@@ -1049,19 +1645,21 @@
 
                     rules.forEach(rule => createRuleCostFunction(rule, studentData));
 
-                    await updateStatus('Calculating group sizes and creating initial groups...');
+                    await updateStatus(t('calculating'));
                     const groupSizes = calculateGroupSizes();
                     validateRuleFeasibility(rules, groupSizes);
                     let groups = makeInitialGroups(studentData, groupSizes, rules);
 
                     await runOptimization(groups, rules, iterations);
 
-                    await updateStatus('Grouping complete. Generating report...');
+                    await updateStatus(t('groupingComplete'));
+                    lastGroups = groups;
+                    lastRules = rules;
                     displayResults(groups, rules);
 
                 } catch (e) {
                     console.error("An error occurred during grouping:", e);
-                    resultsContainer.innerHTML = `<div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert"><strong class="font-bold">An error occurred!</strong><span class="block sm:inline">${escapeHTML(e.message)}</span></div>`;
+                    resultsContainer.innerHTML = `<div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert"><strong class="font-bold">${escapeHTML(t('errorTitle'))}</strong><span class="block sm:inline">${escapeHTML(e.message)}</span></div>`;
                 }
             }
 
@@ -1079,7 +1677,7 @@
                 let groupSizes = [];
                 if (mode === 'size') {
                     const groupSize = parseInt(document.getElementById('group-size').value, 10);
-                    if (isNaN(groupSize) || groupSize <= 0) throw new Error("Please set a valid 'Students per group'!");
+                    if (isNaN(groupSize) || groupSize <= 0) throw new Error(t('validGroupSizeError'));
                     const unevenStrategy = document.getElementById('uneven-strategy').value;
                     const remainder = totalStudents % groupSize;
                     const lowGroupCount = Math.ceil(totalStudents / groupSize);
@@ -1091,14 +1689,14 @@
                     }
                 } else if (mode === 'number') {
                     const numGroups = parseInt(document.getElementById('number-of-groups').value, 10);
-                    if (isNaN(numGroups) || numGroups <= 0) throw new Error("Please set a valid 'Total number of groups'!");
-                    if (numGroups > totalStudents) throw new Error("'Total number of groups' cannot exceed the number of students!");
+                    if (isNaN(numGroups) || numGroups <= 0) throw new Error(t('validNumGroupsError'));
+                    if (numGroups > totalStudents) throw new Error(t('tooManyGroupsError'));
                     groupSizes = spreadSizes(totalStudents, numGroups);
                 } else if (mode === 'custom') {
                     validateCustomSizes();
-                    if (document.getElementById('generate-groups-btn').disabled) throw new Error("Custom group sizes do not sum to the total number of students!");
+                    if (document.getElementById('generate-groups-btn').disabled) throw new Error(t('customSizeSumError'));
                     groupSizes = parseCustomGroupSizes();
-                    if (groupSizes.length === 0) throw new Error("Please enter valid custom group sizes!");
+                    if (groupSizes.length === 0) throw new Error(t('customSizeValidError'));
                 }
                 return groupSizes.filter(s => s > 0);
             }
@@ -1124,10 +1722,18 @@
                         const matchingStudents = studentData.filter(s => String(s[rule.field]) === val);
                         const count = matchingStudents.length;
                         if (rule.type === 'Aggregate' && count > maxGroupSize) {
-                            throw new Error(`Aggregate rule impossible: "${val}" has ${count} students, but the largest group has ${maxGroupSize} seats.`);
+                            throw new Error(t('aggregateImpossible', {
+                                value: val,
+                                count,
+                                max: maxGroupSize
+                            }));
                         }
                         if (rule.type === 'Separate' && count > groupSizes.length) {
-                            throw new Error(`Separate rule impossible: "${val}" has ${count} students, but there are only ${groupSizes.length} groups.`);
+                            throw new Error(t('separateImpossible', {
+                                value: val,
+                                count,
+                                groups: groupSizes.length
+                            }));
                         }
                         if (rule.type === 'Aggregate' && matchingStudents.length > 1) {
                             matchingStudents.slice(1).forEach(student => union(matchingStudents[0], student));
@@ -1143,7 +1749,10 @@
                 });
                 for (const component of aggregateComponents.values()) {
                     if (component.length > maxGroupSize) {
-                        throw new Error(`Aggregate rules impossible: ${component.length} linked students must be together, but the largest group has ${maxGroupSize} seats.`);
+                        throw new Error(t('aggregateLinkedImpossible', {
+                            count: component.length,
+                            max: maxGroupSize
+                        }));
                     }
                 }
 
@@ -1153,7 +1762,9 @@
                         for (const student of studentData.filter(s => String(s[rule.field]) === val)) {
                             const root = find(student);
                             if (seenRoots.has(root)) {
-                                throw new Error(`Rules impossible: "${val}" must be separated, but another rule requires some of them to stay together.`);
+                                throw new Error(t('rulesImpossible', {
+                                    value: val
+                                }));
                             }
                             seenRoots.add(root);
                         }
@@ -1175,23 +1786,19 @@
                 let chartPaletteIndex = 0;
 
                 const ruleNameMap = {
-                    'Balance': 'Balance',
-                    'Distribute': 'Distribute',
-                    'Cluster': 'Cluster',
-                    'Aggregate': 'Aggregate',
-                    'Separate': 'Separate'
+                    'Balance': t('ruleBalance'),
+                    'Distribute': t('ruleDistribute'),
+                    'Cluster': t('ruleCluster'),
+                    'Aggregate': t('ruleAggregate'),
+                    'Separate': t('ruleSeparate')
                 };
 
-                let statsHTML = `<div class="bg-slate-100 dark:bg-slate-900/50 p-4 rounded-lg mb-6"><h3 class="font-bold text-lg mb-2 text-slate-700 dark:text-slate-200">Overall Statistics Summary</h3>`;
-                statsHTML += `<div class="text-sm"><span class="font-medium">System Total Cost:</span> <b class="text-blue-600 dark:text-blue-400">${totalCost.toFixed(2)}</b> (lower is better)</div>`;
+                let statsHTML = `<div class="bg-slate-100 dark:bg-slate-900/50 p-4 rounded-lg mb-6"><h3 class="font-bold text-lg mb-2 text-slate-700 dark:text-slate-200">${escapeHTML(t('overallSummary'))}</h3>`;
+                statsHTML += `<div class="text-sm"><span class="font-medium">${escapeHTML(t('systemTotalCost'))}</span> <b class="text-blue-600 dark:text-blue-400">${totalCost.toFixed(2)}</b> (${escapeHTML(t('lowerIsBetter'))})</div>`;
 
-                const orderedRuleIds = Array.from(rulesContainer.querySelectorAll('.rule-item')).map(item => item.id);
-
-                orderedRuleIds.forEach(ruleId => {
-                    const rule = rules.find(r => r.id === ruleId);
-                    if (!rule) return;
+                rules.forEach(rule => {
                     const badGroups = groups.filter(g => rule.getCost(g.students) > 0.01);
-                    statsHTML += `<div class="text-sm mt-1"><span class="font-medium">${escapeHTML(ruleNameMap[rule.type] || rule.type)} - ${escapeHTML(rule.field)}</span>: <b class="${badGroups.length > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-green-600 dark:text-green-400'}">${badGroups.length}</b> groups with imperfections</div>`;
+                    statsHTML += `<div class="text-sm mt-1"><span class="font-medium">${escapeHTML(ruleNameMap[rule.type] || rule.type)} - ${escapeHTML(rule.field)}</span>: <b class="${badGroups.length > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-green-600 dark:text-green-400'}">${badGroups.length}</b> ${escapeHTML(t('groupsWithImperfections'))}</div>`;
                     if (rule.type === 'Balance') {
                         const groupAvgs = groups.map(g => {
                             const groupScores = g.students.map(s => toFiniteNumber(s[rule.field])).filter(v => v !== null);
@@ -1199,7 +1806,7 @@
                         });
                         const meanOfMeans = groupAvgs.reduce((a, b) => a + b, 0) / groupAvgs.length;
                         const stdDevOfMeans = Math.sqrt(groupAvgs.map(x => Math.pow(x - meanOfMeans, 2)).reduce((a, b) => a + b, 0) / groupAvgs.length);
-                        statsHTML += `<div class="text-xs pl-4 text-slate-600 dark:text-slate-400">Class Avg: ${rule.classStats.mean.toFixed(2)}, Std Dev of Group Avgs: <b class="text-blue-700 dark:text-blue-400">${stdDevOfMeans.toFixed(2)}</b></div>`;
+                        statsHTML += `<div class="text-xs pl-4 text-slate-600 dark:text-slate-400">${escapeHTML(t('classAvgStdDev', { mean: rule.classStats.mean.toFixed(2) }))} <b class="text-blue-700 dark:text-blue-400">${stdDevOfMeans.toFixed(2)}</b></div>`;
                     }
                 });
 
@@ -1207,14 +1814,14 @@
 
                 if (chartableRules.length > 0) {
                     const chartContentClass = isChartExpanded ? '' : 'hidden';
-                    const toggleBtnText = isChartExpanded ? 'Collapse Chart' : 'Expand Chart';
+                    const toggleBtnText = isChartExpanded ? t('collapseChart') : t('expandChart');
                     const toggleBtnIconClass = isChartExpanded ? 'fa-chevron-up' : 'fa-chevron-down';
 
                     let chartHTML = `<div class="distribute-chart">
                         <div class="flex justify-between items-center">
-                             <h4 class="font-bold text-md text-slate-700 dark:text-slate-300">Rule Distribution Chart</h4>
+                             <h4 class="font-bold text-md text-slate-700 dark:text-slate-300">${escapeHTML(t('ruleDistributionChart'))}</h4>
                              <button id="toggle-chart-btn" class="text-sm text-indigo-600 hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300 font-medium">
-                                <span class="btn-text">${toggleBtnText}</span> <i class="fas ${toggleBtnIconClass} ml-1"></i>
+                                <span class="btn-text">${escapeHTML(toggleBtnText)}</span> <i class="fas ${toggleBtnIconClass} ml-1"></i>
                              </button>
                         </div>
                         <div id="distribute-chart-content" class="${chartContentClass} mt-2">`;
@@ -1227,16 +1834,16 @@
                         let legendNote = '';
                         switch (rule.type) {
                             case 'Distribute':
-                                legendNote = 'Goal: Proportional distribution in each group.';
+                                legendNote = t('chartGoalDistribute');
                                 break;
                             case 'Cluster':
-                                legendNote = 'Goal: Avoid singles (group count should be 0 or >1).';
+                                legendNote = t('chartGoalCluster');
                                 break;
                             case 'Aggregate':
-                                legendNote = 'Goal: All members should be in the same group.';
+                                legendNote = t('chartGoalAggregate');
                                 break;
                             case 'Separate':
-                                legendNote = 'Goal: All members should be in different groups.';
+                                legendNote = t('chartGoalSeparate');
                                 break;
                         }
 
@@ -1250,14 +1857,14 @@
                         chartHTML += `</div>`;
                         groups.forEach(group => {
                             chartHTML += `<div class="bar-row">
-                                            <div class="bar-label">Group ${group.groupNumber}</div>
+                                            <div class="bar-label">${escapeHTML(t('groupLabel', { number: group.groupNumber }))}</div>
                                             <div class="bar-container">`;
                             if (group.size > 0) {
                                 rule.values.forEach((val, index) => {
                                     const count = group.students.filter(s => String(s[rule.field]) === val).length;
                                     const percentage = (count / group.size) * 100;
                                     if (count > 0) {
-                                        chartHTML += `<div class="bar-segment" style="width: ${percentage}%; background-color: ${colors[index % colors.length]};" title="${escapeHTML(val)}: ${count} student(s)"></div>`;
+                                        chartHTML += `<div class="bar-segment" style="width: ${percentage}%; background-color: ${colors[index % colors.length]};" title="${escapeHTML(val)}: ${escapeHTML(t('studentCount', { count }))}"></div>`;
                                     }
                                 });
                             }
@@ -1269,9 +1876,9 @@
                     statsHTML += chartHTML;
                 }
 
-                statsHTML += `<div class="mt-4"><button id="download-excel-btn" class="w-full bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors text-sm"><i class="fas fa-download mr-2"></i>Download Grouping Results (Excel)</button></div></div>`;
+                statsHTML += `<div class="mt-4"><button id="download-excel-btn" class="w-full bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors text-sm"><i class="fas fa-download mr-2"></i>${escapeHTML(t('downloadResults'))}</button></div></div>`;
 
-                let groupsHTML = `<h2 class="text-2xl font-bold text-center mb-6">Grouping Results</h2><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">`;
+                let groupsHTML = `<h2 class="text-2xl font-bold text-center mb-6">${escapeHTML(t('groupingResults'))}</h2><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">`;
                 groups.forEach(group => {
                     const groupCost = group.getCost();
                     const highlightClass = groupCost > 0.01 ? 'violator-group-highlight' : '';
@@ -1290,23 +1897,28 @@
                             else if (Math.abs(groupMean) >= 10) formattedMean = groupMean.toFixed(1);
                             else formattedMean = groupMean.toFixed(2);
 
-                            groupStatsHTML += `<span class="text-xs font-normal bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300 px-2 py-1 rounded-full">${escapeHTML(r.field)} Avg: ${formattedMean}</span>`;
+                            groupStatsHTML += `<span class="text-xs font-normal bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300 px-2 py-1 rounded-full">${escapeHTML(t('avgLabel', { field: r.field, value: formattedMean }))}</span>`;
                         } else {
-                            groupStatsHTML += `<span class="text-xs font-normal bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300 px-2 py-1 rounded-full">${escapeHTML(r.field)} Avg: N/A</span>`;
+                            groupStatsHTML += `<span class="text-xs font-normal bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300 px-2 py-1 rounded-full">${escapeHTML(t('avgLabel', { field: r.field, value: t('notAvailable') }))}</span>`;
                         }
                     });
 
                     groupsHTML += `<div class="bg-white dark:bg-slate-800 p-4 rounded-lg border border-slate-200 dark:border-slate-700 flex flex-col ${highlightClass}">
                                     <div class="flex justify-between items-center mb-3 flex-wrap gap-1">
-                                        <h4 class="font-bold text-indigo-700 dark:text-indigo-400">Group ${group.groupNumber} (${group.size} members)</h4>
+                                        <h4 class="font-bold text-indigo-700 dark:text-indigo-400">${escapeHTML(t('groupTitle', { number: group.groupNumber, count: group.size }))}</h4>
                                         <div class="flex flex-wrap gap-1">${groupStatsHTML}</div>
                                     </div>
                                     <ul class="divide-y divide-slate-200 dark:divide-slate-700 flex-grow">`;
 
                     const relevantFields = [...new Set(rules.map(r => r.field))];
-                    group.students.sort((a, b) => String(a[studentIdSelect.value] || '').localeCompare(String(b[studentIdSelect.value] || '')));
+                    const sortStudentId = student => {
+                        const value = student[studentIdSelect.value];
+                        return value === null || value === undefined ? '' : String(value);
+                    };
+                    group.students.sort((a, b) => sortStudentId(a).localeCompare(sortStudentId(b)));
                     group.students.forEach(student => {
-                        const studentId = student[studentIdSelect.value] || 'N/A';
+                        const rawStudentId = student[studentIdSelect.value];
+                        const studentId = rawStudentId === null || rawStudentId === undefined || rawStudentId === '' ? t('notAvailable') : rawStudentId;
                         let attributesHTML = relevantFields.map(field => {
                             let value = student[field];
                             if (typeof value === 'number') {
@@ -1339,16 +1951,147 @@
                         const isNowHidden = chartContent.classList.toggle('hidden');
                         isChartExpanded = !isNowHidden;
                         if (isNowHidden) {
-                            btnText.textContent = 'Expand Chart';
+                            btnText.textContent = t('expandChart');
                             btnIcon.classList.remove('fa-chevron-up');
                             btnIcon.classList.add('fa-chevron-down');
                         } else {
-                            btnText.textContent = 'Collapse Chart';
+                            btnText.textContent = t('collapseChart');
                             btnIcon.classList.remove('fa-chevron-down');
                             btnIcon.classList.add('fa-chevron-up');
                         }
                     });
                 }
+            }
+
+            function generateAndDownloadSampleExcel() {
+                const sampleData = currentLang === 'zh' ? [{
+                    '學號': 'S001',
+                    '姓名': '陳小明',
+                    '性別': '男',
+                    '班別': '初二甲',
+                    '期中成績': 82,
+                    '期末成績': 88,
+                    '社團': '籃球社',
+                    '專題編號': 'A01',
+                    '職務': '組長'
+                }, {
+                    '學號': 'S002',
+                    '姓名': '李小華',
+                    '性別': '女',
+                    '班別': '初二甲',
+                    '期中成績': 91,
+                    '期末成績': 94,
+                    '社團': '合唱團',
+                    '專題編號': 'A01',
+                    '職務': '成員'
+                }, {
+                    '學號': 'S003',
+                    '姓名': '王小強',
+                    '性別': '男',
+                    '班別': '初二乙',
+                    '期中成績': 76,
+                    '期末成績': 79,
+                    '社團': '科學社',
+                    '專題編號': 'B02',
+                    '職務': '成員'
+                }, {
+                    '學號': 'S004',
+                    '姓名': '張小美',
+                    '性別': '女',
+                    '班別': '初二乙',
+                    '期中成績': 85,
+                    '期末成績': 87,
+                    '社團': '籃球社',
+                    '專題編號': 'B02',
+                    '職務': '組長'
+                }, {
+                    '學號': 'S005',
+                    '姓名': '黃小玲',
+                    '性別': '女',
+                    '班別': '初二丙',
+                    '期中成績': 68,
+                    '期末成績': 73,
+                    '社團': '美術社',
+                    '專題編號': 'C03',
+                    '職務': '成員'
+                }, {
+                    '學號': 'S006',
+                    '姓名': '劉小傑',
+                    '性別': '男',
+                    '班別': '初二丙',
+                    '期中成績': 95,
+                    '期末成績': 92,
+                    '社團': '辯論社',
+                    '專題編號': 'C03',
+                    '職務': '成員'
+                }] : [{
+                    'Student ID': 'S001',
+                    'Name': 'Alex Chan',
+                    'Gender': 'Male',
+                    'Class': '8A',
+                    'Midterm Score': 82,
+                    'Final Score': 88,
+                    'Club': 'Basketball',
+                    'Project ID': 'A01',
+                    'Role': 'Leader'
+                }, {
+                    'Student ID': 'S002',
+                    'Name': 'Bella Lee',
+                    'Gender': 'Female',
+                    'Class': '8A',
+                    'Midterm Score': 91,
+                    'Final Score': 94,
+                    'Club': 'Choir',
+                    'Project ID': 'A01',
+                    'Role': 'Member'
+                }, {
+                    'Student ID': 'S003',
+                    'Name': 'Chris Wong',
+                    'Gender': 'Male',
+                    'Class': '8B',
+                    'Midterm Score': 76,
+                    'Final Score': 79,
+                    'Club': 'Science',
+                    'Project ID': 'B02',
+                    'Role': 'Member'
+                }, {
+                    'Student ID': 'S004',
+                    'Name': 'Daisy Cheung',
+                    'Gender': 'Female',
+                    'Class': '8B',
+                    'Midterm Score': 85,
+                    'Final Score': 87,
+                    'Club': 'Basketball',
+                    'Project ID': 'B02',
+                    'Role': 'Leader'
+                }, {
+                    'Student ID': 'S005',
+                    'Name': 'Emily Wong',
+                    'Gender': 'Female',
+                    'Class': '8C',
+                    'Midterm Score': 68,
+                    'Final Score': 73,
+                    'Club': 'Art',
+                    'Project ID': 'C03',
+                    'Role': 'Member'
+                }, {
+                    'Student ID': 'S006',
+                    'Name': 'Felix Lau',
+                    'Gender': 'Male',
+                    'Class': '8C',
+                    'Midterm Score': 95,
+                    'Final Score': 92,
+                    'Club': 'Debate',
+                    'Project ID': 'C03',
+                    'Role': 'Member'
+                }];
+                const worksheet = XLSX.utils.json_to_sheet(sampleData);
+                worksheet['!cols'] = Object.keys(sampleData[0]).map(key => ({
+                    wch: Math.max(key.length + 2, 14)
+                }));
+                const workbook = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(workbook, worksheet, t('sampleSheetName'));
+                XLSX.writeFile(workbook, t('sampleFileName'));
             }
 
             function generateAndDownloadExcel(groups) {
@@ -1358,7 +2101,7 @@
                         };
                         delete cleanStudent._strength;
                         return {
-                            'Group Number': group.groupNumber,
+                            [t('resultGroupNumber')]: group.groupNumber,
                             ...cleanStudent
                         };
                     })
@@ -1368,17 +2111,17 @@
                     header: headersFromData
                 });
                 const workbook = XLSX.utils.book_new();
-                XLSX.utils.book_append_sheet(workbook, worksheet, "Grouping Results");
-                XLSX.writeFile(workbook, "Grouping_Results.xlsx");
+                XLSX.utils.book_append_sheet(workbook, worksheet, t('resultSheetName'));
+                XLSX.writeFile(workbook, t('resultFileName'));
             }
         });
     </script>
     <footer class="text-center text-xs text-slate-400 dark:text-slate-500 mt-8 pb-4">
-        <p>
+        <p id="footer-intro">
             Inspired by the Python version of GroupEng.
             Copyright © 2025 Hang Wong.
         </p>
-        <p>
+        <p id="footer-license">
             This program is licensed under the MIT License.
         </p>
     </footer>

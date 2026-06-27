@@ -1,6 +1,6 @@
 # Smart Grouping Tool
 
-[![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A powerful, browser-based, single-page application for intelligently dividing participants into groups based on a sophisticated set of user-defined rules. Ideal for teachers, event organizers, and anyone needing to create balanced and logical groups from a list of people.
 
@@ -17,18 +17,18 @@ While the capabilities are similar to `GroupEng`, this application is a complete
 
 ## ✨ Key Features
 
-*   **Entirely Client-Side:** Runs completely in your browser. No server, no data uploads, ensuring 100% privacy.
+*   **Client-Side Processing:** Your spreadsheet is processed in your browser and is not uploaded by the app. The current single-file build loads open-source libraries from public CDNs, so use a locally vendored copy if you need fully offline operation.
 *   **Excel Support:** Simply drag and drop your participant list (`.xlsx`) to get started.
 *   **Flexible Grouping Modes:**
-    *   Group by a fixed **size** (e.g., 4 members per group).
+    *   Group by a fixed **size** (e.g., 4 members per group), keeping groups close to that target when the total is uneven.
     *   Group by a total **number** of groups.
     *   Define **custom sizes** for each group individually (e.g., 5, 5, 4, 4).
 *   **Powerful Rules Engine:** Combine multiple rules to create the perfect grouping:
     *   **Balance:** Make the average of a numeric value (like scores) even across all groups.
     *   **Distribute:** Ensure proportional representation of categories (like gender or department).
     *   **Cluster:** Avoid isolating individuals of a certain type in a group.
-    *   **Aggregate:** Force specific members to be in the *same* group.
-    *   **Separate:** Force specific members to be in *different* groups.
+    *   **Aggregate:** Strongly prefer specific members to be in the *same* group, with clear conflicts flagged up front.
+    *   **Separate:** Strongly prefer specific members to be in *different* groups, with clear conflicts flagged up front.
 *   **Advanced Optimization:** Uses a **Simulated Annealing** algorithm to find a near-optimal solution for complex rule sets.
 *   **Visual Reporting:** Results are displayed with clear statistics, summaries, and charts to visualize the distribution of members.
 *   **Light & Dark Mode:** A modern interface that respects your system preferences and can be toggled manually.
@@ -48,20 +48,48 @@ While the capabilities are similar to `GroupEng`, this application is a complete
 5.  **Generate:** Click the "Generate Groups" button.
 6.  **Review & Download:** Analyze the results summary and the generated groups. If you're satisfied, click "Download Grouping Results" to get an Excel file.
 
+## 📊 Sample Datasets
+
+Example Excel datasets are provided in [`examples`](examples). Each file can be uploaded directly into the tool. The first row contains column headers, with student records starting on the second row.
+
+Chinese samples:
+
+*   [36 students](examples/zh_36_students.xlsx)
+*   [96 students](examples/zh_96_students.xlsx)
+*   [168 students](examples/zh_168_students.xlsx)
+*   [237 students](examples/zh_237_students.xlsx)
+
+English samples:
+
+*   [36 students](examples/en_36_students.xlsx)
+*   [96 students](examples/en_96_students.xlsx)
+*   [168 students](examples/en_168_students.xlsx)
+*   [237 students](examples/en_237_students.xlsx)
+
 ## ⚙️ The Rules Engine Explained
 
-The power of this tool lies in its flexible rules, which can be prioritized by dragging them into your desired order.
+The power of this tool lies in its flexible rules, which can be combined to describe the grouping you want.
 
 | Rule        | Purpose                                                                    | Example                                                                                              |
 | :---------- | :------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------- |
 | **Balance**   | (Numeric) Evens out the average of a numeric column across all groups.     | Balance "Test Score" to create academically heterogeneous groups.                                     |
 | **Distribute**| (Categorical) Spreads members of different categories proportionally.      | Distribute "Gender" to ensure a similar male-to-female ratio in each group.                          |
 | **Cluster**   | (Categorical) Prevents a single member of a category from being alone.     | Cluster "Club Members" to ensure a group has either zero or at least two members from the same club. |
-| **Aggregate** | (Categorical - Hard Constraint) Forces members with a specific value into the same group. | Aggregate members by "Project ID" so that all students working on project `A01` are grouped together. |
-| **Separate**  | (Categorical - Hard Constraint) Forces members with a specific value into different groups. | Separate members by "Role" to ensure each group has at most one "Team Leader".                       |
+| **Aggregate** | (Categorical - Strong Preference) Tries to keep members with a specific value in the same group and flags clear conflicts up front. | Aggregate members by "Project ID" so that students working on project `A01` are kept together where possible. |
+| **Separate**  | (Categorical - Strong Preference) Tries to keep members with a specific value in different groups and flags clear conflicts up front. | Separate members by "Role" so each group has at most one "Team Leader" where possible.                       |
+
+Aggregate and Separate checks catch clear conflicts, such as a selected Aggregate value being larger than the largest group, or a selected Separate value having more members than groups. They are not a full packing proof for every possible combination of custom group sizes and rules.
+
+## ✅ Checks
+
+Run the lightweight logic checks with:
+
+```bash
+node tests/grouping-logic.test.js
+```
 
 ## 📜 License
 
-This project is licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)**.
+This project is licensed under the **MIT License**.
 
-This means you are free to use, study, share, and modify the software. However, if you run a modified version of this software on a server and let others interact with it over a network, you must also make your modified source code available to them under the same license. See the [full license text](https://www.gnu.org/licenses/agpl-3.0.html) for details.
+See [LICENSE](LICENSE) for details.

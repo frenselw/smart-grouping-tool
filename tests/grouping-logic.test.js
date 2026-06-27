@@ -54,6 +54,20 @@ const context = loadProductionFunctions([
     querySelector: () => ({ value: 'size' }),
     getElementById: () => ({ value: '' })
   },
+  t(key, params = {}) {
+    const messages = {
+      aggregateImpossible: 'Aggregate rule impossible: "{value}" has {count} students, but the largest group has {max} seats.',
+      separateImpossible: 'Separate rule impossible: "{value}" has {count} students, but there are only {groups} groups.',
+      aggregateLinkedImpossible: 'Aggregate rules impossible: {count} linked students must be together, but the largest group has {max} seats.',
+      rulesImpossible: 'Rules impossible: "{value}" must be separated, but another rule requires some of them to stay together.',
+      validGroupSizeError: "Please set a valid 'Students per group'!",
+      validNumGroupsError: "Please set a valid 'Total number of groups'!",
+      tooManyGroupsError: "'Total number of groups' cannot exceed the number of students!",
+      customSizeSumError: 'Custom group sizes do not sum to the total number of students!',
+      customSizeValidError: 'Please enter valid custom group sizes!'
+    };
+    return (messages[key] || key).replace(/\{(\w+)\}/g, (_, name) => params[name] ?? '');
+  },
   studentData: [],
   customGroupSizesInput: { value: '' },
   validateCustomSizes() {}
@@ -90,6 +104,11 @@ const rawHeaders = ['Score & Rank', '抽行 <A>', 'Name "quoted"'];
 context.populateSelect(select, rawHeaders);
 assert.deepStrictEqual(select.children.map(option => option.value), rawHeaders);
 assert.deepStrictEqual(select.children.map(option => option.textContent), rawHeaders);
+
+const emptySelect = fakeSelect();
+context.populateSelect(emptySelect, [], 'No applicable fields');
+assert.strictEqual(emptySelect.children[0].value, '');
+assert.strictEqual(emptySelect.children[0].textContent, 'No applicable fields');
 
 assert(!html.includes('value="${escapeHTML(h)}"'));
 assert(!html.includes('value="${escapeHTML(val)}"'));

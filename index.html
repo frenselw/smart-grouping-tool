@@ -364,15 +364,15 @@
                 </div>
                 <div>
                     <h4 class="font-bold text-indigo-600 dark:text-indigo-400">Aggregate</h4>
-                    <p class="text-sm mt-1"><strong>Purpose:</strong> A <strong class="text-red-600 dark:text-red-400">hard constraint</strong> that forces all students with the same value to be in the <strong class="text-red-600 dark:text-red-400">same group</strong>.</p>
-                    <p class="text-xs mt-1 bg-slate-100 dark:bg-slate-700 p-2 rounded"><strong>Example:</strong> Select "Project ID" and check "A01". All students with project ID A01 will be placed in the same group. <strong>Note:</strong> This rule may fail if the number of students to aggregate exceeds the group size.</p>
+                    <p class="text-sm mt-1"><strong>Purpose:</strong> A <strong class="text-red-600 dark:text-red-400">strong preference</strong> that tries to keep all students with the same value in the <strong class="text-red-600 dark:text-red-400">same group</strong>.</p>
+                    <p class="text-xs mt-1 bg-slate-100 dark:bg-slate-700 p-2 rounded"><strong>Example:</strong> Select "Project ID" and check "A01". The system will try to place all students with project ID A01 in the same group. <strong>Note:</strong> Clear conflicts are rejected before grouping.</p>
                 </div>
                 <div>
                     <h4 class="font-bold text-indigo-600 dark:text-indigo-400">Separate</h4>
-                    <p class="text-sm mt-1"><strong>Purpose:</strong> A <strong class="text-red-600 dark:text-red-400">hard constraint</strong> that forces all students with the same value into <strong class="text-red-600 dark:text-red-400">different groups</strong>.
+                    <p class="text-sm mt-1"><strong>Purpose:</strong> A <strong class="text-red-600 dark:text-red-400">strong preference</strong> that tries to keep students with the same value in <strong class="text-red-600 dark:text-red-400">different groups</strong>.
                     </p>
                     <p class="text-xs mt-1 bg-slate-100 dark:bg-slate-700 p-2 rounded">
-                        <strong>Example:</strong> Select "Role" and check "Class President". If there are multiple class presidents, they will all be placed in different groups.
+                        <strong>Example:</strong> Select "Role" and check "Class President". If there are multiple class presidents, the system will try to place them in different groups.
                     </p>
                 </div>
             </div>
@@ -503,6 +503,30 @@
                 ruleCounter = 0;
             }
 
+            function escapeHTML(value) {
+                return String(value).replace(/[&<>"']/g, ch => ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#39;'
+                } [ch]));
+            }
+
+            function toFiniteNumber(value) {
+                if (typeof value === 'number' && isFinite(value)) return value;
+                if (typeof value === 'string' && /^-?\d+(\.\d+)?$/.test(value.trim())) {
+                    const numberValue = Number(value.trim());
+                    return Number.isFinite(numberValue) ? numberValue : null;
+                }
+                return null;
+            }
+
+            function parseCustomGroupSizes() {
+                if (customGroupSizesInput.value.trim() === '') return [];
+                return customGroupSizesInput.value.split(',').map(s => s.trim()).map(s => /^([1-9]\d*)$/.test(s) ? Number(s) : NaN);
+            }
+
             function validateCustomSizes() {
                 const mode = document.querySelector('input[name="grouping-mode"]:checked').value;
                 const generateGroupsBtn = document.getElementById('generate-groups-btn');
@@ -511,14 +535,19 @@
                     customSizeValidation.textContent = '';
                     return;
                 }
-                const sizes = customGroupSizesInput.value.split(',').map(s => parseInt(s.trim(), 10)).filter(n => !isNaN(n) && n > 0);
+                const sizes = parseCustomGroupSizes();
                 const sum = sizes.reduce((a, b) => a + b, 0);
                 if (customGroupSizesInput.value.trim() === '') {
                     customSizeValidation.textContent = '';
                     generateGroupsBtn.disabled = true;
                     return;
                 }
-                if (sum !== studentData.length) {
+                if (sizes.some(isNaN)) {
+                    customSizeValidation.textContent = 'Use positive whole numbers separated by commas.';
+                    customSizeValidation.classList.add('text-red-600');
+                    customSizeValidation.classList.remove('text-green-600');
+                    generateGroupsBtn.disabled = true;
+                } else if (sum !== studentData.length) {
                     customSizeValidation.textContent = `Sum of sizes (${sum}) does not match total students (${studentData.length}).`;
                     customSizeValidation.classList.add('text-red-600');
                     customSizeValidation.classList.remove('text-green-600');
@@ -554,9 +583,7 @@
                             for (const key in row) {
                                 const trimmedKey = String(key).trim();
                                 let value = row[key];
-                                if (typeof value === 'string' && /^-?\d+(\.\d+)?$/.test(value)) {
-                                    value = Number(value);
-                                } else if (typeof value === 'string') {
+                                if (typeof value === 'string') {
                                     value = value.trim();
                                 }
                                 newRow[trimmedKey] = (value === '' || value === null) ? null : value;
@@ -576,9 +603,9 @@
             function setupEditorUI() {
                 uploadStage.classList.add('hidden');
                 editorStage.classList.remove('hidden');
-                studentIdSelect.innerHTML = columnHeaders.map(h => `<option value="${h}">${h}</option>`).join('');
+                studentIdSelect.innerHTML = columnHeaders.map(h => `<option value="${escapeHTML(h)}">${escapeHTML(h)}</option>`).join('');
                 validateCustomSizes();
-                const firstNumericField = columnHeaders.find(h => studentData.some(s => typeof s[h] === 'number'));
+                const firstNumericField = columnHeaders.find(h => studentData.some(s => toFiniteNumber(s[h]) !== null));
                 if (firstNumericField) {
                     createRuleItem({
                         type: 'Balance',
@@ -594,7 +621,7 @@
                 ruleItem.className = 'rule-item bg-white dark:bg-slate-800 p-3 rounded-md border border-slate-200 dark:border-slate-700 grid grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)_auto] items-center gap-3';
 
                 ruleItem.innerHTML = `
-                    <div class="flex flex-col gap-1 cursor-grab" title="Drag to reorder">
+                    <div class="flex flex-col gap-1" title="Reorder rule">
                        <button class="rule-move-btn" data-direction="up" title="Move up"><i class="fas fa-chevron-up text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400"></i></button>
                        <button class="rule-move-btn" data-direction="down" title="Move down"><i class="fas fa-chevron-down text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400"></i></button>
                     </div>
@@ -603,8 +630,8 @@
                             <option value="Balance">Balance (numeric)</option>
                             <option value="Distribute">Distribute (categorical)</option>
                             <option value="Cluster">Cluster (avoid singles)</option>
-                            <option value="Aggregate">Aggregate (force same group)</option>
-                            <option value="Separate">Separate (force different groups)</option>
+                            <option value="Aggregate">Aggregate (keep together)</option>
+                            <option value="Separate">Separate (keep apart)</option>
                         </select>
                         <select class="rule-field-select w-full px-2 py-1 border border-slate-300 dark:border-slate-600 rounded-md text-sm bg-white dark:bg-slate-700"></select>
                     </div>
@@ -626,7 +653,7 @@
                     optionsWrapper.innerHTML = '';
                     if (!field) return;
 
-                    const uniqueValues = [...new Set(studentData.map(s => s[field]).filter(v => v != null && v !== ''))].sort();
+                    const uniqueValues = [...new Set(studentData.map(s => s[field]).filter(v => v != null && v !== '').map(String))].sort();
 
                     const selectId = `multiselect-${ruleCounter}`;
                     optionsWrapper.innerHTML = `
@@ -638,7 +665,7 @@
                                     <button class="select-all-btn text-xs text-blue-600 dark:text-blue-400 hover:underline">Select All</button>
                                     <button class="deselect-all-btn text-xs text-blue-600 dark:text-blue-400 hover:underline">Deselect All</button>
                                 </div>
-                                ${uniqueValues.map(val => `<label><input type="checkbox" class="mr-2" value="${val}"> ${val}</label>`).join('')}
+                                ${uniqueValues.map(val => `<label><input type="checkbox" class="mr-2" value="${escapeHTML(val)}"> ${escapeHTML(val)}</label>`).join('')}
                             </div>
                         </div>
                     `;
@@ -695,9 +722,9 @@
                     const selectedType = typeSelect.value;
                     const isBalance = selectedType === 'Balance';
 
-                    const applicableHeaders = isBalance ? columnHeaders.filter(h => studentData.some(s => typeof s[h] === 'number')) : columnHeaders;
+                    const applicableHeaders = isBalance ? columnHeaders.filter(h => studentData.some(s => toFiniteNumber(s[h]) !== null)) : columnHeaders;
                     const currentFieldValue = fieldSelect.value;
-                    fieldSelect.innerHTML = applicableHeaders.map(h => `<option value="${h}">${h}</option>`).join('') || `<option>No applicable fields</option>`;
+                    fieldSelect.innerHTML = applicableHeaders.map(h => `<option value="${escapeHTML(h)}">${escapeHTML(h)}</option>`).join('') || `<option>No applicable fields</option>`;
 
                     if (applicableHeaders.includes(currentFieldValue)) {
                         fieldSelect.value = currentFieldValue;
@@ -792,7 +819,7 @@
                     mutableStudents.forEach(s => {
                         s._strength = 0;
                         balanceRules.forEach(rule => {
-                            const score = s[rule.field] || rule.classStats.mean;
+                            const score = toFiniteNumber(s[rule.field]) ?? rule.classStats.mean;
                             s._strength += (score - rule.classStats.min) / (rule.classStats.range || 1);
                         });
                     });
@@ -869,7 +896,7 @@
                         '0.75': 0.5
                     };
                     const weight = weightMap[rule.toleranceFactor] || 1.0;
-                    const scores = allStudents.map(s => s[rule.field]).filter(v => typeof v === 'number' && isFinite(v));
+                    const scores = allStudents.map(s => toFiniteNumber(s[rule.field])).filter(v => v !== null);
                     if (scores.length === 0) {
                         rule.classStats = {
                             mean: 0,
@@ -888,8 +915,8 @@
                     };
 
                     rule.getCost = (groupStudents) => {
-                        if (groupStudents.length < 2) return 0;
-                        const groupScores = groupStudents.map(s => s[rule.field]).filter(v => typeof v === 'number' && isFinite(v));
+                        if (groupStudents.length === 0) return 0;
+                        const groupScores = groupStudents.map(s => toFiniteNumber(s[rule.field])).filter(v => v !== null);
                         if (groupScores.length === 0) return 0;
                         const groupMean = groupScores.reduce((a, b) => a + b, 0) / groupScores.length;
                         const deviation = Math.abs(groupMean - mean);
@@ -999,6 +1026,7 @@
 
                     await updateStatus('Calculating group sizes and creating initial groups...');
                     const groupSizes = calculateGroupSizes();
+                    validateRuleFeasibility(rules, groupSizes);
                     let groups = makeInitialGroups(studentData, groupSizes, rules);
 
                     await runOptimization(groups, rules, iterations);
@@ -1008,8 +1036,16 @@
 
                 } catch (e) {
                     console.error("An error occurred during grouping:", e);
-                    resultsContainer.innerHTML = `<div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert"><strong class="font-bold">An error occurred!</strong><span class="block sm:inline">${e.message}</span></div>`;
+                    resultsContainer.innerHTML = `<div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert"><strong class="font-bold">An error occurred!</strong><span class="block sm:inline">${escapeHTML(e.message)}</span></div>`;
                 }
+            }
+
+            function spreadSizes(total, count) {
+                const baseSize = Math.floor(total / count);
+                const remainder = total % count;
+                return Array.from({
+                    length: count
+                }, (_, i) => baseSize + (i < remainder ? 1 : 0));
             }
 
             function calculateGroupSizes() {
@@ -1021,38 +1057,83 @@
                     if (isNaN(groupSize) || groupSize <= 0) throw new Error("Please set a valid 'Students per group'!");
                     const unevenStrategy = document.getElementById('uneven-strategy').value;
                     const remainder = totalStudents % groupSize;
-                    if (remainder === 0) {
-                        const numGroups = totalStudents / groupSize;
-                        for (let i = 0; i < numGroups; i++) groupSizes.push(groupSize);
+                    const lowGroupCount = Math.ceil(totalStudents / groupSize);
+                    if (remainder === 0 || unevenStrategy === 'low') {
+                        groupSizes = spreadSizes(totalStudents, lowGroupCount);
                     } else {
-                        if (unevenStrategy === 'high') {
-                            const baseGroupCount = Math.floor(totalStudents / groupSize);
-                            const numPlusOne = remainder;
-                            for (let i = 0; i < numPlusOne; i++) groupSizes.push(groupSize + 1);
-                            for (let i = 0; i < baseGroupCount - numPlusOne; i++) groupSizes.push(groupSize);
-                        } else {
-                            const numGroups = Math.ceil(totalStudents / groupSize);
-                            const numSmallerGroups = numGroups * groupSize - totalStudents;
-                            const numStandardGroups = numGroups - numSmallerGroups;
-                            for (let i = 0; i < numStandardGroups; i++) groupSizes.push(groupSize);
-                            for (let i = 0; i < numSmallerGroups; i++) groupSizes.push(groupSize - 1);
-                        }
+                        const highGroupCount = Math.floor(totalStudents / groupSize);
+                        groupSizes = spreadSizes(totalStudents, remainder <= highGroupCount ? highGroupCount : lowGroupCount);
                     }
                 } else if (mode === 'number') {
                     const numGroups = parseInt(document.getElementById('number-of-groups').value, 10);
                     if (isNaN(numGroups) || numGroups <= 0) throw new Error("Please set a valid 'Total number of groups'!");
-                    const baseSize = Math.floor(totalStudents / numGroups);
-                    const remainder = totalStudents % numGroups;
-                    for (let i = 0; i < numGroups; i++) {
-                        groupSizes.push(baseSize + (i < remainder ? 1 : 0));
-                    }
+                    if (numGroups > totalStudents) throw new Error("'Total number of groups' cannot exceed the number of students!");
+                    groupSizes = spreadSizes(totalStudents, numGroups);
                 } else if (mode === 'custom') {
                     validateCustomSizes();
                     if (document.getElementById('generate-groups-btn').disabled) throw new Error("Custom group sizes do not sum to the total number of students!");
-                    groupSizes = customGroupSizesInput.value.split(',').map(s => parseInt(s.trim(), 10)).filter(n => !isNaN(n) && n > 0);
+                    groupSizes = parseCustomGroupSizes();
                     if (groupSizes.length === 0) throw new Error("Please enter valid custom group sizes!");
                 }
                 return groupSizes.filter(s => s > 0);
+            }
+
+            function validateRuleFeasibility(rules, groupSizes) {
+                const maxGroupSize = Math.max(...groupSizes);
+                const parent = new Map();
+                const find = (student) => {
+                    if (!parent.has(student)) parent.set(student, student);
+                    const currentParent = parent.get(student);
+                    if (currentParent !== student) parent.set(student, find(currentParent));
+                    return parent.get(student);
+                };
+                const union = (a, b) => {
+                    const rootA = find(a);
+                    const rootB = find(b);
+                    if (rootA !== rootB) parent.set(rootB, rootA);
+                };
+
+                for (const rule of rules) {
+                    if (!['Aggregate', 'Separate'].includes(rule.type)) continue;
+                    for (const val of rule.values) {
+                        const matchingStudents = studentData.filter(s => String(s[rule.field]) === val);
+                        const count = matchingStudents.length;
+                        if (rule.type === 'Aggregate' && count > maxGroupSize) {
+                            throw new Error(`Aggregate rule impossible: "${val}" has ${count} students, but the largest group has ${maxGroupSize} seats.`);
+                        }
+                        if (rule.type === 'Separate' && count > groupSizes.length) {
+                            throw new Error(`Separate rule impossible: "${val}" has ${count} students, but there are only ${groupSizes.length} groups.`);
+                        }
+                        if (rule.type === 'Aggregate' && matchingStudents.length > 1) {
+                            matchingStudents.slice(1).forEach(student => union(matchingStudents[0], student));
+                        }
+                    }
+                }
+
+                const aggregateComponents = new Map();
+                studentData.forEach(student => {
+                    const root = find(student);
+                    if (!aggregateComponents.has(root)) aggregateComponents.set(root, []);
+                    aggregateComponents.get(root).push(student);
+                });
+                for (const component of aggregateComponents.values()) {
+                    if (component.length > maxGroupSize) {
+                        throw new Error(`Aggregate rules impossible: ${component.length} linked students must be together, but the largest group has ${maxGroupSize} seats.`);
+                    }
+                }
+
+                for (const rule of rules.filter(r => r.type === 'Separate')) {
+                    for (const val of rule.values) {
+                        const seenRoots = new Set();
+                        for (const student of studentData.filter(s => String(s[rule.field]) === val)) {
+                            const root = find(student);
+                            if (seenRoots.has(root)) {
+                                throw new Error(`Rules impossible: "${val}" must be separated, but another rule requires some of them to stay together.`);
+                            }
+                            seenRoots.add(root);
+                        }
+                    }
+                }
             }
 
             function displayResults(groups, rules) {
@@ -1085,10 +1166,10 @@
                     const rule = rules.find(r => r.id === ruleId);
                     if (!rule) return;
                     const badGroups = groups.filter(g => rule.getCost(g.students) > 0.01);
-                    statsHTML += `<div class="text-sm mt-1"><span class="font-medium">${ruleNameMap[rule.type] || rule.type} - ${rule.field}</span>: <b class="${badGroups.length > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-green-600 dark:text-green-400'}">${badGroups.length}</b> groups with imperfections</div>`;
+                    statsHTML += `<div class="text-sm mt-1"><span class="font-medium">${escapeHTML(ruleNameMap[rule.type] || rule.type)} - ${escapeHTML(rule.field)}</span>: <b class="${badGroups.length > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-green-600 dark:text-green-400'}">${badGroups.length}</b> groups with imperfections</div>`;
                     if (rule.type === 'Balance') {
                         const groupAvgs = groups.map(g => {
-                            const groupScores = g.students.map(s => s[rule.field]).filter(v => typeof v === 'number' && isFinite(v));
+                            const groupScores = g.students.map(s => toFiniteNumber(s[rule.field])).filter(v => v !== null);
                             return groupScores.length > 0 ? groupScores.reduce((a, b) => a + b, 0) / groupScores.length : rule.classStats.mean;
                         });
                         const meanOfMeans = groupAvgs.reduce((a, b) => a + b, 0) / groupAvgs.length;
@@ -1135,11 +1216,11 @@
                         }
 
                         chartHTML += `<div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-700">
-                            <p class="font-semibold text-sm text-slate-600 dark:text-slate-300 mb-1">${chartTitle}</p>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 mb-2">${legendNote}</p>
+                            <p class="font-semibold text-sm text-slate-600 dark:text-slate-300 mb-1">${escapeHTML(chartTitle)}</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mb-2">${escapeHTML(legendNote)}</p>
                             <div class="chart-legend">`;
                         rule.values.forEach((val, index) => {
-                            chartHTML += `<div class="legend-item"><span class="legend-color" style="background-color: ${colors[index % colors.length]};"></span>${val}</div>`;
+                            chartHTML += `<div class="legend-item"><span class="legend-color" style="background-color: ${colors[index % colors.length]};"></span>${escapeHTML(val)}</div>`;
                         });
                         chartHTML += `</div>`;
                         groups.forEach(group => {
@@ -1151,7 +1232,7 @@
                                     const count = group.students.filter(s => String(s[rule.field]) === val).length;
                                     const percentage = (count / group.size) * 100;
                                     if (count > 0) {
-                                        chartHTML += `<div class="bar-segment" style="width: ${percentage}%; background-color: ${colors[index % colors.length]};" title="${val}: ${count} student(s)"></div>`;
+                                        chartHTML += `<div class="bar-segment" style="width: ${percentage}%; background-color: ${colors[index % colors.length]};" title="${escapeHTML(val)}: ${count} student(s)"></div>`;
                                     }
                                 });
                             }
@@ -1173,7 +1254,7 @@
                     let groupStatsHTML = '';
 
                     rules.filter(r => r.type === 'Balance').forEach(r => {
-                        const groupScores = group.students.map(s => s[r.field]).filter(v => typeof v === 'number');
+                        const groupScores = group.students.map(s => toFiniteNumber(s[r.field])).filter(v => v !== null);
                         if (groupScores.length > 0) {
                             const groupMean = groupScores.reduce((a, b) => a + b, 0) / groupScores.length;
 
@@ -1184,9 +1265,9 @@
                             else if (Math.abs(groupMean) >= 10) formattedMean = groupMean.toFixed(1);
                             else formattedMean = groupMean.toFixed(2);
 
-                            groupStatsHTML += `<span class="text-xs font-normal bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300 px-2 py-1 rounded-full">${r.field} Avg: ${formattedMean}</span>`;
+                            groupStatsHTML += `<span class="text-xs font-normal bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300 px-2 py-1 rounded-full">${escapeHTML(r.field)} Avg: ${formattedMean}</span>`;
                         } else {
-                            groupStatsHTML += `<span class="text-xs font-normal bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300 px-2 py-1 rounded-full">${r.field} Avg: N/A</span>`;
+                            groupStatsHTML += `<span class="text-xs font-normal bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300 px-2 py-1 rounded-full">${escapeHTML(r.field)} Avg: N/A</span>`;
                         }
                     });
 
@@ -1212,9 +1293,9 @@
                                     else value = value.toFixed(2);
                                 }
                             }
-                            return value != null ? `<span class="font-medium">${field}:</span> ${value}` : '';
+                            return value != null ? `<span class="font-medium">${escapeHTML(field)}:</span> ${escapeHTML(value)}` : '';
                         }).filter(Boolean).join(', ');
-                        groupsHTML += `<li class="py-2 text-sm text-slate-800 dark:text-slate-300"><div>${studentId}</div>${attributesHTML ? `<div class="text-xs text-slate-500 dark:text-slate-400 mt-1">(${attributesHTML})</div>` : ''}</li>`;
+                        groupsHTML += `<li class="py-2 text-sm text-slate-800 dark:text-slate-300"><div>${escapeHTML(studentId)}</div>${attributesHTML ? `<div class="text-xs text-slate-500 dark:text-slate-400 mt-1">(${attributesHTML})</div>` : ''}</li>`;
                     });
                     groupsHTML += '</ul></div>';
                 });
@@ -1273,10 +1354,7 @@
             Copyright © 2025 Hang Wong.
         </p>
         <p>
-            This program is licensed under the
-            <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener noreferrer" class="text-indigo-500 hover:underline dark:text-indigo-400">
-                GNU AGPLv3
-            </a>. The source code is viewable within this HTML file.
+            This program is licensed under the MIT License.
         </p>
     </footer>
 </body>

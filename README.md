@@ -1,6 +1,6 @@
 # Smart Grouping Tool
 
-[![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A powerful, browser-based, single-page application for intelligently dividing participants into groups based on a sophisticated set of user-defined rules. Ideal for teachers, event organizers, and anyone needing to create balanced and logical groups from a list of people.
 
@@ -17,7 +17,7 @@ While the capabilities are similar to `GroupEng`, this application is a complete
 
 ## ✨ Key Features
 
-*   **Entirely Client-Side:** Runs completely in your browser. No server, no data uploads, ensuring 100% privacy.
+*   **Client-Side Processing:** Your spreadsheet is processed in your browser and is not uploaded by the app. The current single-file build loads open-source libraries from public CDNs, so use a locally vendored copy if you need fully offline operation.
 *   **Excel Support:** Simply drag and drop your participant list (`.xlsx`) to get started.
 *   **Flexible Grouping Modes:**
     *   Group by a fixed **size** (e.g., 4 members per group).
@@ -27,8 +27,8 @@ While the capabilities are similar to `GroupEng`, this application is a complete
     *   **Balance:** Make the average of a numeric value (like scores) even across all groups.
     *   **Distribute:** Ensure proportional representation of categories (like gender or department).
     *   **Cluster:** Avoid isolating individuals of a certain type in a group.
-    *   **Aggregate:** Force specific members to be in the *same* group.
-    *   **Separate:** Force specific members to be in *different* groups.
+    *   **Aggregate:** Strongly prefer specific members to be in the *same* group, with clear conflicts flagged up front.
+    *   **Separate:** Strongly prefer specific members to be in *different* groups, with clear conflicts flagged up front.
 *   **Advanced Optimization:** Uses a **Simulated Annealing** algorithm to find a near-optimal solution for complex rule sets.
 *   **Visual Reporting:** Results are displayed with clear statistics, summaries, and charts to visualize the distribution of members.
 *   **Light & Dark Mode:** A modern interface that respects your system preferences and can be toggled manually.
@@ -50,18 +50,18 @@ While the capabilities are similar to `GroupEng`, this application is a complete
 
 ## ⚙️ The Rules Engine Explained
 
-The power of this tool lies in its flexible rules, which can be prioritized by dragging them into your desired order.
+The power of this tool lies in its flexible rules, which can be combined to describe the grouping you want.
 
 | Rule        | Purpose                                                                    | Example                                                                                              |
 | :---------- | :------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------- |
 | **Balance**   | (Numeric) Evens out the average of a numeric column across all groups.     | Balance "Test Score" to create academically heterogeneous groups.                                     |
 | **Distribute**| (Categorical) Spreads members of different categories proportionally.      | Distribute "Gender" to ensure a similar male-to-female ratio in each group.                          |
 | **Cluster**   | (Categorical) Prevents a single member of a category from being alone.     | Cluster "Club Members" to ensure a group has either zero or at least two members from the same club. |
-| **Aggregate** | (Categorical - Hard Constraint) Forces members with a specific value into the same group. | Aggregate members by "Project ID" so that all students working on project `A01` are grouped together. |
-| **Separate**  | (Categorical - Hard Constraint) Forces members with a specific value into different groups. | Separate members by "Role" to ensure each group has at most one "Team Leader".                       |
+| **Aggregate** | (Categorical - Strong Preference) Tries to keep members with a specific value in the same group and flags clear conflicts up front. | Aggregate members by "Project ID" so that students working on project `A01` are kept together where possible. |
+| **Separate**  | (Categorical - Strong Preference) Tries to keep members with a specific value in different groups and flags clear conflicts up front. | Separate members by "Role" so each group has at most one "Team Leader" where possible.                       |
 
 ## 📜 License
 
-This project is licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)**.
+This project is licensed under the **MIT License**.
 
-This means you are free to use, study, share, and modify the software. However, if you run a modified version of this software on a server and let others interact with it over a network, you must also make your modified source code available to them under the same license. See the [full license text](https://www.gnu.org/licenses/agpl-3.0.html) for details.
+See [LICENSE](LICENSE) for details.

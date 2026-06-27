@@ -272,8 +272,8 @@
                             <div class="mt-4">
                                 <label for="uneven-strategy" class="block text-sm font-medium text-slate-700 dark:text-slate-300">For uneven groups</label>
                                 <select id="uneven-strategy" class="mt-1 block w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-slate-700">
-                                    <option value="high" selected>Prefer larger groups</option>
-                                    <option value="low">Prefer smaller groups</option>
+                                    <option value="high" selected>Prefer larger groups near target size</option>
+                                    <option value="low">Prefer smaller groups near target size</option>
                                 </select>
                             </div>
                         </div>
@@ -365,7 +365,7 @@
                 <div>
                     <h4 class="font-bold text-indigo-600 dark:text-indigo-400">Aggregate</h4>
                     <p class="text-sm mt-1"><strong>Purpose:</strong> A <strong class="text-red-600 dark:text-red-400">strong preference</strong> that tries to keep all students with the same value in the <strong class="text-red-600 dark:text-red-400">same group</strong>.</p>
-                    <p class="text-xs mt-1 bg-slate-100 dark:bg-slate-700 p-2 rounded"><strong>Example:</strong> Select "Project ID" and check "A01". The system will try to place all students with project ID A01 in the same group. <strong>Note:</strong> Clear conflicts are rejected before grouping.</p>
+                    <p class="text-xs mt-1 bg-slate-100 dark:bg-slate-700 p-2 rounded"><strong>Example:</strong> Select "Project ID" and check "A01". The system will try to place all students with project ID A01 in the same group. <strong>Note:</strong> Clear conflicts are rejected before grouping; complex capacity conflicts may still appear in the final report.</p>
                 </div>
                 <div>
                     <h4 class="font-bold text-indigo-600 dark:text-indigo-400">Separate</h4>
@@ -1375,7 +1375,7 @@
     </script>
     <footer class="text-center text-xs text-slate-400 dark:text-slate-500 mt-8 pb-4">
         <p>
-            Adapted from the Python version of GroupEng.
+            Inspired by the Python version of GroupEng.
             Copyright © 2025 Hang Wong.
         </p>
         <p>

@@ -20,7 +20,7 @@ While the capabilities are similar to `GroupEng`, this application is a complete
 *   **Client-Side Processing:** Your spreadsheet is processed in your browser and is not uploaded by the app. The current single-file build loads open-source libraries from public CDNs, so use a locally vendored copy if you need fully offline operation.
 *   **Excel Support:** Simply drag and drop your participant list (`.xlsx`) to get started.
 *   **Flexible Grouping Modes:**
-    *   Group by a fixed **size** (e.g., 4 members per group).
+    *   Group by a fixed **size** (e.g., 4 members per group), keeping groups close to that target when the total is uneven.
     *   Group by a total **number** of groups.
     *   Define **custom sizes** for each group individually (e.g., 5, 5, 4, 4).
 *   **Powerful Rules Engine:** Combine multiple rules to create the perfect grouping:
@@ -59,6 +59,16 @@ The power of this tool lies in its flexible rules, which can be combined to desc
 | **Cluster**   | (Categorical) Prevents a single member of a category from being alone.     | Cluster "Club Members" to ensure a group has either zero or at least two members from the same club. |
 | **Aggregate** | (Categorical - Strong Preference) Tries to keep members with a specific value in the same group and flags clear conflicts up front. | Aggregate members by "Project ID" so that students working on project `A01` are kept together where possible. |
 | **Separate**  | (Categorical - Strong Preference) Tries to keep members with a specific value in different groups and flags clear conflicts up front. | Separate members by "Role" so each group has at most one "Team Leader" where possible.                       |
+
+Aggregate and Separate checks catch clear conflicts, such as a selected Aggregate value being larger than the largest group, or a selected Separate value having more members than groups. They are not a full packing proof for every possible combination of custom group sizes and rules.
+
+## ✅ Checks
+
+Run the lightweight logic checks with:
+
+```bash
+node tests/grouping-logic.test.js
+```
 
 ## 📜 License
 
